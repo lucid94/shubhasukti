@@ -1,0 +1,3356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+  <title>Shubhasukti - Sanskrit Wisdom</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ----- reset & base ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+      padding: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background: #0a0c12;
+    }
+
+    /* ----- Premium Dark Grey Blur Gradient Background ----- */
+    .bg-gradient {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 0;
+      background: 
+        radial-gradient(ellipse at 20% 30%, #2a2a2e 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 70%, #1e1e22 0%, transparent 45%),
+        radial-gradient(ellipse at 50% 50%, #181a1f 0%, transparent 60%),
+        linear-gradient(145deg, #0d0f14 0%, #14161c 30%, #0a0c12 70%, #0d0f14 100%);
+      filter: blur(0px);
+    }
+
+    /* ----- Floating Flow Particles ----- */
+    .flow-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .flow-particle {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.15;
+      animation: flowMove 20s ease-in-out infinite alternate;
+    }
+
+    .flow-particle:nth-child(1) {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, #4a4a50, transparent 70%);
+      top: -5%;
+      left: -5%;
+      animation-duration: 22s;
+      animation-delay: 0s;
+    }
+
+    .flow-particle:nth-child(2) {
+      width: 350px;
+      height: 350px;
+      background: radial-gradient(circle, #3a3a40, transparent 70%);
+      bottom: -5%;
+      right: -5%;
+      animation-duration: 25s;
+      animation-delay: 3s;
+    }
+
+    .flow-particle:nth-child(3) {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, #2e2e34, transparent 70%);
+      top: 40%;
+      left: 50%;
+      transform: translateX(-50%);
+      animation-duration: 28s;
+      animation-delay: 6s;
+    }
+
+    .flow-particle:nth-child(4) {
+      width: 250px;
+      height: 250px;
+      background: radial-gradient(circle, #35353b, transparent 70%);
+      top: 10%;
+      right: 15%;
+      animation-duration: 20s;
+      animation-delay: 9s;
+    }
+
+    .flow-particle:nth-child(5) {
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, #2a2a30, transparent 70%);
+      bottom: 20%;
+      left: 10%;
+      animation-duration: 24s;
+      animation-delay: 12s;
+    }
+
+    @keyframes flowMove {
+      0% {
+        transform: translate(0, 0) scale(1) rotate(0deg);
+        opacity: 0.10;
+      }
+      25% {
+        transform: translate(40px, -30px) scale(1.1) rotate(5deg);
+        opacity: 0.18;
+      }
+      50% {
+        transform: translate(-20px, 40px) scale(0.9) rotate(-3deg);
+        opacity: 0.12;
+      }
+      75% {
+        transform: translate(30px, 20px) scale(1.05) rotate(4deg);
+        opacity: 0.16;
+      }
+      100% {
+        transform: translate(-30px, -20px) scale(0.95) rotate(-2deg);
+        opacity: 0.10;
+      }
+    }
+
+    /* Subtle floating glow overlay */
+    .glow-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 0;
+      background: 
+        radial-gradient(ellipse at 30% 20%, rgba(212, 176, 106, 0.03), transparent 50%),
+        radial-gradient(ellipse at 70% 80%, rgba(212, 176, 106, 0.02), transparent 40%);
+      pointer-events: none;
+    }
+
+    /* ----- main card ----- */
+    .container {
+      width: min(94%, 780px);
+      padding: 40px 45px 38px;
+      border: 1px solid rgba(255, 215, 120, 0.06);
+      border-radius: 28px;
+      background: rgba(10, 12, 18, 0.65);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.7),
+        inset 0 1px 0 rgba(255, 215, 120, 0.04),
+        0 0 60px rgba(0, 0, 0, 0.3);
+      animation: fade 0.8s ease;
+      position: relative;
+      z-index: 2;
+      max-height: 95vh;
+      max-height: 95dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Hide scrollbar but keep functionality */
+    .container::-webkit-scrollbar {
+      width: 0;
+      background: transparent;
+    }
+    .container {
+      scrollbar-width: none;
+    }
+
+    @keyframes fade {
+      from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* ----- Subtitle ----- */
+    .subtitle {
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      font-size: 10px;
+      color: #c9a96e;
+      text-align: center;
+      margin-bottom: 8px;
+      font-weight: 300;
+      opacity: 0.7;
+    }
+
+    /* ----- Main Title with Typewriter Effect ----- */
+    .main-title {
+      font-weight: 700;
+      text-align: center;
+      font-size: clamp(28px, 6vw, 48px);
+      margin-bottom: 24px;
+      color: #f0e2c4;
+      letter-spacing: clamp(3px, 0.5vw, 6px);
+      text-shadow: 0 2px 20px rgba(0,0,0,0.4);
+      min-height: clamp(42px, 8vw, 70px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .typewriter-container {
+      display: inline-block;
+      position: relative;
+    }
+
+    .typewriter-text {
+      display: inline-block;
+      overflow: hidden;
+      white-space: nowrap;
+      border-right: 3px solid #d4b06a;
+      padding-right: 6px;
+      min-width: 10px;
+      width: 0;
+      transition: none;
+    }
+
+    .typewriter-text.typing {
+      animation: typeIn 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    @keyframes typeIn {
+      0% { 
+        width: 0;
+        opacity: 0.6;
+      }
+      100% { 
+        width: 100%;
+        opacity: 1;
+      }
+    }
+
+    /* Language-specific font classes */
+    .typewriter-text.lang-sanskrit {
+      font-family: 'Noto Serif Devanagari', serif;
+      letter-spacing: 2px;
+    }
+
+    .typewriter-text.lang-hindi {
+      font-family: 'Kalam', cursive;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .typewriter-text.lang-english {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      letter-spacing: 3px;
+    }
+
+    /* ----- quote number badge ----- */
+    .quote-number {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(11px, 1.5vw, 13px);
+      font-weight: 400;
+      color: #d4b06a;
+      letter-spacing: 3px;
+      text-align: center;
+      margin-bottom: 14px;
+      opacity: 0.5;
+      transition: 0.4s;
+    }
+
+    /* ----- Sanskrit quote with Premium Light Glow ----- */
+    .quote-wrapper {
+      position: relative;
+      padding: 12px 8px;
+      border-radius: 16px;
+      background: radial-gradient(ellipse at center, rgba(212, 176, 106, 0.05) 0%, transparent 70%);
+      transition: 0.4s;
+    }
+
+    .quote {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: clamp(26px, 5vw, 38px);
+      line-height: 1.7;
+      text-align: center;
+      font-weight: 700;
+      color: #f5edd8;
+      text-shadow:
+        0 0 20px rgba(255, 215, 120, 0.12),
+        0 0 40px rgba(255, 193, 7, 0.06),
+        0 0 80px rgba(255, 193, 7, 0.03);
+      transition: 0.45s;
+      min-height: clamp(75px, 12vw, 110px);
+      word-break: break-word;
+      padding: 0 4px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Premium glow highlight effect */
+    .quote-wrapper::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: -8px;
+      right: -8px;
+      bottom: -8px;
+      border-radius: 20px;
+      background: radial-gradient(ellipse at center, rgba(212, 176, 106, 0.06) 0%, transparent 60%);
+      filter: blur(20px);
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .quote-wrapper:hover::before {
+      opacity: 1;
+    }
+
+    .quote-wrapper .glow-active {
+      animation: glowPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { 
+        text-shadow: 
+          0 0 20px rgba(255, 215, 120, 0.12),
+          0 0 40px rgba(255, 193, 7, 0.06),
+          0 0 80px rgba(255, 193, 7, 0.03);
+      }
+      50% { 
+        text-shadow: 
+          0 0 30px rgba(255, 215, 120, 0.20),
+          0 0 60px rgba(255, 193, 7, 0.12),
+          0 0 100px rgba(255, 193, 7, 0.06);
+      }
+    }
+
+    .line {
+      width: clamp(80px, 15vw, 120px);
+      height: 2px;
+      background: linear-gradient(to right, transparent, #d4b06a, transparent);
+      margin: 24px auto;
+      opacity: 0.3;
+    }
+
+    /* ----- translations - minimal premium style ----- */
+    .translations {
+      margin-top: 0;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .meaning {
+      font-family: 'Playfair Display', serif;
+      font-weight: 400;
+      font-style: italic;
+      font-size: clamp(16px, 2.2vw, 19px);
+      line-height: 1.7;
+      color: #e0d4c0;
+      letter-spacing: 0.5px;
+      transition: 0.4s;
+      padding: 0 6px;
+    }
+
+    .eng {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: clamp(14px, 1.8vw, 16px);
+      line-height: 1.6;
+      color: #aab2c0;
+      letter-spacing: 0.8px;
+      transition: 0.4s;
+      padding: 0 6px;
+    }
+
+    /* subtle highlight - minimal gold accent */
+    .meaning::before {
+      content: "— ";
+      color: #d4b06a;
+      opacity: 0.3;
+      font-weight: 300;
+    }
+
+    .meaning::after {
+      content: " —";
+      color: #d4b06a;
+      opacity: 0.3;
+      font-weight: 300;
+    }
+
+    /* ----- progress indicator ----- */
+    .progress {
+      text-align: center;
+      margin-top: 24px;
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(10px, 1.2vw, 12px);
+      letter-spacing: 3px;
+      color: rgba(255, 255, 255, 0.15);
+      font-weight: 300;
+    }
+
+    .progress span {
+      color: #d4b06a;
+      opacity: 0.4;
+    }
+
+    /* ----- button group ----- */
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(8px, 1.5vw, 14px);
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+
+    .btn-group button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: clamp(11px, 1.8vw, 14px) clamp(20px, 4vw, 34px);
+      font-size: clamp(12px, 1.5vw, 14px);
+      border: none;
+      border-radius: 100px;
+      background: linear-gradient(135deg, #e0c088, #b8954a);
+      color: #0a0c12;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 8px 30px rgba(184, 149, 74, 0.2);
+      letter-spacing: 0.5px;
+      font-family: 'Inter', sans-serif;
+      min-width: clamp(70px, 15vw, 120px);
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .btn-group button:active {
+      transform: scale(0.95);
+      box-shadow: 0 4px 15px rgba(184, 149, 74, 0.15);
+    }
+
+    .btn-group button:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 12px 40px rgba(184, 149, 74, 0.3);
+      background: linear-gradient(135deg, #e8ca92, #c4a054);
+    }
+
+    .btn-group .btn-secondary {
+      background: rgba(255, 255, 255, 0.04);
+      color: #d4b97d;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      border: 1px solid rgba(255, 215, 120, 0.05);
+    }
+
+    .btn-group .btn-secondary:active {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .btn-group .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+      transform: translateY(-2px) scale(1.03);
+      border-color: rgba(255, 215, 120, 0.1);
+    }
+
+    /* ----- fade animation for content switch ----- */
+    .fade {
+      animation: switch 0.5s ease;
+    }
+
+    @keyframes switch {
+      0% {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      100% {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* ----- Responsive - Mobile First ----- */
+    @media (max-width: 600px) {
+      body {
+        padding: 12px;
+        align-items: flex-start;
+        padding-top: 20px;
+      }
+      
+      .container {
+        padding: 24px 18px 22px;
+        border-radius: 20px;
+        max-height: 92vh;
+        max-height: 92dvh;
+        width: 100%;
+        background: rgba(10, 12, 18, 0.7);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+      }
+
+      .main-title {
+        margin-bottom: 16px;
+      }
+
+      .quote-wrapper {
+        padding: 8px 4px;
+      }
+
+      .quote {
+        min-height: 80px;
+        line-height: 1.6;
+      }
+
+      .line {
+        margin: 18px auto;
+      }
+
+      .translations {
+        gap: 8px;
+      }
+
+      .btn-group {
+        gap: 6px;
+        margin-top: 18px;
+      }
+
+      .btn-group button {
+        padding: 10px 14px;
+        font-size: 12px;
+        min-width: 60px;
+        flex: 1 1 auto;
+        max-width: 45%;
+      }
+
+      .progress {
+        margin-top: 16px;
+        font-size: 10px;
+      }
+
+      .subtitle {
+        font-size: 9px;
+        letter-spacing: 3px;
+        margin-bottom: 6px;
+      }
+
+      .quote-number {
+        font-size: 10px;
+        margin-bottom: 10px;
+        letter-spacing: 2px;
+      }
+
+      .meaning {
+        font-size: 15px;
+      }
+
+      .eng {
+        font-size: 13px;
+      }
+
+      /* Mobile flow particles smaller */
+      .flow-particle:nth-child(1) { width: 200px; height: 200px; }
+      .flow-particle:nth-child(2) { width: 180px; height: 180px; }
+      .flow-particle:nth-child(3) { width: 150px; height: 150px; }
+      .flow-particle:nth-child(4) { width: 130px; height: 130px; }
+      .flow-particle:nth-child(5) { width: 100px; height: 100px; }
+    }
+
+    @media (max-width: 400px) {
+      body {
+        padding: 8px;
+        padding-top: 12px;
+      }
+
+      .container {
+        padding: 18px 12px 18px;
+        border-radius: 16px;
+      }
+
+      .main-title {
+        font-size: 24px;
+        margin-bottom: 12px;
+        min-height: 36px;
+      }
+
+      .quote {
+        font-size: 20px;
+        min-height: 65px;
+        line-height: 1.5;
+      }
+
+      .btn-group button {
+        padding: 8px 10px;
+        font-size: 11px;
+        min-width: 50px;
+      }
+
+      .meaning {
+        font-size: 13px;
+      }
+
+      .eng {
+        font-size: 12px;
+      }
+
+      .line {
+        margin: 14px auto;
+        width: 60px;
+      }
+
+      .flow-particle:nth-child(1) { width: 150px; height: 150px; }
+      .flow-particle:nth-child(2) { width: 130px; height: 130px; }
+      .flow-particle:nth-child(3) { width: 120px; height: 120px; }
+      .flow-particle:nth-child(4) { width: 100px; height: 100px; }
+      .flow-particle:nth-child(5) { width: 80px; height: 80px; }
+    }
+
+    /* iPhone notch safe area */
+    @supports (padding: max(0px)) {
+      .container {
+        padding-left: max(18px, env(safe-area-inset-left));
+        padding-right: max(18px, env(safe-area-inset-right));
+      }
+    }
+
+    /* Touch device optimizations */
+    @media (hover: none) {
+      .btn-group button:hover {
+        transform: none;
+        box-shadow: 0 8px 30px rgba(184, 149, 74, 0.2);
+      }
+      
+      .btn-group .btn-secondary:hover {
+        transform: none;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      }
+
+      .quote-wrapper:hover::before {
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Premium Dark Grey Blur Gradient Background -->
+  <div class="bg-gradient"></div>
+
+  <!-- Minimal Flow Movement Particles -->
+  <div class="flow-container">
+    <div class="flow-particle"></div>
+    <div class="flow-particle"></div>
+    <div class="flow-particle"></div>
+    <div class="flow-particle"></div>
+    <div class="flow-particle"></div>
+  </div>
+
+  <!-- Subtle Gold Glow Overlay -->
+  <div class="glow-overlay"></div>
+
+<div class="container">
+
+  <!-- Subtitle -->
+  <div class="subtitle">✦ Sanskrit Quotes Book With Translation ✦</div>
+
+  <!-- Main Title with Typewriter Effect -->
+  <div class="main-title">
+    <div class="typewriter-container">
+      <span class="typewriter-text" id="typewriterText">शुभसूक्ति</span>
+    </div>
+  </div>
+
+  <!-- Quote number badge -->
+  <div class="quote-number" id="quoteNumber">#01</div>
+
+  <!-- Sanskrit quote with Premium Light Glow -->
+  <div class="quote-wrapper">
+    <div class="quote glow-active" id="quote"></div>
+  </div>
+
+  <div class="line"></div>
+
+  <!-- translations - minimal premium style -->
+  <div class="translations">
+    <div class="meaning" id="hindi"></div>
+    <div class="eng" id="english"></div>
+  </div>
+
+  <!-- Progress indicator -->
+  <div class="progress">
+    <span id="currentNum">1</span> / <span id="totalNum">10</span>
+  </div>
+
+  <!-- buttons: Previous + Random + Next -->
+  <div class="btn-group">
+    <button class="btn-secondary" onclick="prevQuote()">← Prev</button>
+    <button onclick="randomQuote()">⟳ Random</button>
+    <button class="btn-secondary" onclick="nextQuote()">Next →</button>
+  </div>
+
+</div>
+
+<script>
+  // ----- quote data -----
+  const quotes = [
+    {
+    s: "विद्या ददाति विनयं।",
+    h: "ज्ञान व्यक्ति को विनम्र बनाता है।",
+    e: "Knowledge gives birth to humility."
+  },
+  {
+    s: "सत्यं ब्रूयात् प्रियं ब्रूयात्।",
+    h: "सत्य बोलो, परंतु मधुरता के साथ।",
+    e: "Speak the truth, but speak it with kindness."
+  },
+  {
+    s: "उद्योगिनं पुरुषसिंहमुपैति लक्ष्मीः।",
+    h: "परिश्रमी व्यक्ति के पास ही सफलता आती है।",
+    e: "Prosperity comes to the hardworking."
+  },
+  {
+    s: "धर्मो रक्षति रक्षितः।",
+    h: "जो धर्म की रक्षा करता है, धर्म उसकी रक्षा करता है।",
+    e: "Dharma protects those who protect it."
+  },
+  {
+    s: "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।",
+    h: "तुम्हारा अधिकार केवल कर्म करने में है।",
+    e: "You have the right to action, not its fruits."
+  },
+  {
+    s: "अहिंसा परमो धर्मः।",
+    h: "अहिंसा सबसे बड़ा धर्म है।",
+    e: "Non-violence is the highest virtue."
+  },
+  {
+    s: "न हि ज्ञानेन सदृशं पवित्रमिह विद्यते।",
+    h: "ज्ञान से बढ़कर कोई पवित्र वस्तु नहीं।",
+    e: "Nothing is as pure as knowledge."
+  },
+  {
+    s: "शरीरमाद्यं खलु धर्मसाधनम्।",
+    h: "स्वस्थ शरीर ही सभी कार्यों का आधार है।",
+    e: "A healthy body is the foundation of all duties."
+  },
+  {
+    s: "क्षमा वीरस्य भूषणम्।",
+    h: "क्षमा वीरों का आभूषण है।",
+    e: "Forgiveness is the ornament of the brave."
+  },
+  {
+    s: "मन एव मनुष्याणां कारणं बन्धमोक्षयोः।",
+    h: "मनुष्य का मन ही बंधन और मुक्ति का कारण है।",
+    e: "The mind is the cause of bondage and liberation."
+  },
+  {
+    s: "सत्यमेव जयते।",
+    h: "सत्य की ही विजय होती है।",
+    e: "Truth alone triumphs."
+  },
+  {
+    s: "विद्या धनं सर्वधनप्रधानम्।",
+    h: "ज्ञान सबसे बड़ा धन है।",
+    e: "Knowledge is the greatest wealth."
+  },
+  {
+    s: "कालः सर्वं भक्षयति।",
+    h: "समय सब कुछ बदल देता है।",
+    e: "Time consumes everything."
+  },
+  {
+    s: "आचारः परमो धर्मः।",
+    h: "अच्छा आचरण ही श्रेष्ठ धर्म है।",
+    e: "Good conduct is the highest duty."
+  },
+  {
+    s: "नास्ति विद्यासमं चक्षुः।",
+    h: "ज्ञान जैसा कोई नेत्र नहीं।",
+    e: "There is no eye like knowledge."
+  },
+  {
+    s: "सन्तोषः परमं सुखम्।",
+    h: "संतोष सबसे बड़ा सुख है।",
+    e: "Contentment is the greatest happiness."
+  },
+  {
+    s: "लोभः पापस्य कारणम्।",
+    h: "लोभ पाप की जड़ है।",
+    e: "Greed is the root of sin."
+  },
+  {
+    s: "दानं भोगो नाशस्तिस्रो गतयो भवन्ति वित्तस्य।",
+    h: "धन की तीन गतियाँ हैं—दान, भोग और नाश।",
+    e: "Wealth has three paths: charity, enjoyment, or destruction."
+  },
+  {
+    s: "स्वधर्मे निधनं श्रेयः।",
+    h: "अपने कर्तव्य का पालन सर्वोत्तम है।",
+    e: "It is better to follow one's own duty."
+  },
+  {
+    s: "यथा बीजं तथा फलम्।",
+    h: "जैसा बीज, वैसा फल।",
+    e: "As the seed, so the fruit."
+  },
+  {
+    s: "अतिथिदेवो भव।",
+    h: "अतिथि को देवता समान मानो।",
+    e: "Treat your guest as God."
+  },
+  {
+    s: "मातृदेवो भव।",
+    h: "माता को देवतुल्य मानो।",
+    e: "Regard your mother as divine."
+  },
+  {
+    s: "पितृदेवो भव।",
+    h: "पिता को देवतुल्य मानो।",
+    e: "Regard your father as divine."
+  },
+  {
+    s: "आत्मनः प्रतिकूलानि परेषां न समाचरेत्।",
+    h: "जो स्वयं को अच्छा न लगे, वह दूसरों के साथ मत करो।",
+    e: "Do not do unto others what you dislike."
+  },
+  {
+    s: "यतो धर्मस्ततो जयः।",
+    h: "जहाँ धर्म है, वहीं विजय है।",
+    e: "Where there is righteousness, there is victory."
+  },
+  {
+    s: "उत्तिष्ठत जाग्रत प्राप्य वरान्निबोधत।",
+    h: "उठो, जागो और लक्ष्य प्राप्त करो।",
+    e: "Arise, awake, and attain your goal."
+  },
+  {
+    s: "ज्ञानं परमं बलम्।",
+    h: "ज्ञान सबसे बड़ी शक्ति है।",
+    e: "Knowledge is supreme strength."
+  },
+  {
+    s: "न चोरहार्यं न च राजहार्यम्।",
+    h: "ज्ञान ऐसा धन है जिसे कोई चुरा नहीं सकता।",
+    e: "Knowledge cannot be stolen."
+  },
+  {
+    s: "यथा राजा तथा प्रजा।",
+    h: "जैसा नेता, वैसी जनता।",
+    e: "As the ruler, so the people."
+  },
+  {
+    s: "परोपकाराय सतां विभूतयः।",
+    h: "सज्जनों की संपत्ति दूसरों के हित के लिए होती है।",
+    e: "The wealth of the noble serves others."
+  },
+  {
+    s: "श्रद्धावान् लभते ज्ञानम्।",
+    h: "श्रद्धावान व्यक्ति ज्ञान प्राप्त करता है।",
+    e: "The faithful attain knowledge."
+  },
+  {
+    s: "अल्पविद्या भयङ्करी।",
+    h: "अधूरा ज्ञान खतरनाक होता है।",
+    e: "Half knowledge is dangerous."
+  },
+  {
+    s: "निद्रा तन्द्रा भयं क्रोधः त्याज्याः।",
+    h: "आलस्य, भय और क्रोध का त्याग करो।",
+    e: "Abandon laziness, fear, and anger."
+  },
+  {
+    s: "वसुधैव कुटुम्बकम्।",
+    h: "पूरा विश्व एक परिवार है।",
+    e: "The whole world is one family."
+  },
+  {
+    s: "साहसं पुरुषलक्षणम्।",
+    h: "साहस मनुष्य का गुण है।",
+    e: "Courage is the mark of a person."
+  },
+  {
+    s: "दया धर्मस्य मूलम्।",
+    h: "दया धर्म की जड़ है।",
+    e: "Compassion is the root of righteousness."
+  },
+  {
+    s: "मौनं सर्वार्थसाधनम्।",
+    h: "मौन कई समस्याओं का समाधान है।",
+    e: "Silence solves many problems."
+  },
+  {
+    s: "क्रोधो हि शत्रुः।",
+    h: "क्रोध सबसे बड़ा शत्रु है।",
+    e: "Anger is the greatest enemy."
+  },
+  {
+    s: "स्वास्थ्यं परमं भाग्यम्।",
+    h: "स्वास्थ्य सबसे बड़ा सौभाग्य है।",
+    e: "Health is the greatest blessing."
+  },
+  {
+    s: "मैत्री परमं बलम्।",
+    h: "मित्रता सबसे बड़ी शक्ति है।",
+    e: "Friendship is great strength."
+  },
+  {
+    s: "नास्ति सत्यात्परो धर्मः।",
+    h: "सत्य से बढ़कर कोई धर्म नहीं।",
+    e: "There is no duty higher than truth."
+  },
+  {
+    s: "श्रम एव जयते।",
+    h: "मेहनत ही सफलता दिलाती है।",
+    e: "Hard work leads to success."
+  },
+  {
+    s: "धैर्यं सर्वत्र साधनम्।",
+    h: "धैर्य हर कार्य में सहायक है।",
+    e: "Patience helps in every endeavor."
+  },
+  {
+    s: "स्वावलम्बनं श्रेष्ठम्।",
+    h: "आत्मनिर्भरता सर्वोत्तम है।",
+    e: "Self-reliance is the best."
+  },
+  {
+    s: "विनयः शोभते विद्यया।",
+    h: "विनम्रता ज्ञान की शोभा है।",
+    e: "Humility beautifies knowledge."
+  },
+  {
+    s: "प्रयत्नेन सिद्धिः।",
+    h: "प्रयास से सफलता मिलती है।",
+    e: "Success comes through effort."
+  },
+  {
+    s: "समयः अमूल्यः।",
+    h: "समय अनमोल है।",
+    e: "Time is priceless."
+  },
+  {
+    s: "सद्भावना सुखस्य कारणम्।",
+    h: "अच्छी भावना सुख का कारण है।",
+    e: "Good intentions bring happiness."
+  },
+  {
+    s: "सज्जनसंगतिः अमृतम्।",
+    h: "अच्छे लोगों का साथ अमृत समान है।",
+    e: "The company of the good is like nectar."
+  },
+  {
+    s: "आत्मविश्वासः सफलतायाः मूलम्।",
+    h: "आत्मविश्वास सफलता की कुंजी है।",
+    e: "Self-confidence is the key to success."
+  },
+  {
+    s: "उद्यमेन हि सिद्ध्यन्ति कार्याणि न मनोरथैः।",
+    h: "केवल इच्छाओं से नहीं, परिश्रम से कार्य पूरे होते हैं।",
+    e: "Success comes through effort, not wishful thinking."
+  },
+  {
+    s: "नायमात्मा बलहीनेन लभ्यः।",
+    h: "निर्बल व्यक्ति आत्मज्ञान प्राप्त नहीं कर सकता।",
+    e: "The Self is not attained by the weak."
+  },
+  {
+    s: "यथा चित्तं तथा वाचः।",
+    h: "जैसा मन होता है, वैसी ही वाणी होती है।",
+    e: "Speech reflects the mind."
+  },
+  {
+    s: "शुभस्य शीघ्रम्।",
+    h: "अच्छे कार्य में देर नहीं करनी चाहिए।",
+    e: "Do good without delay."
+  },
+  {
+    s: "न हि कश्चित् क्षणमपि जातु तिष्ठत्यकर्मकृत्।",
+    h: "कोई भी व्यक्ति एक क्षण भी बिना कर्म के नहीं रह सकता।",
+    e: "No one can remain inactive even for a moment."
+  },
+  {
+    s: "संगच्छध्वं संवदध्वम्।",
+    h: "मिलकर चलो और मिलकर बोलो।",
+    e: "Walk together, speak together."
+  },
+  {
+    s: "एकता बलं भवति।",
+    h: "एकता में शक्ति होती है।",
+    e: "Unity is strength."
+  },
+  {
+    s: "धैर्येण सर्वं साध्यते।",
+    h: "धैर्य से सब कुछ संभव है।",
+    e: "Everything is possible with patience."
+  },
+  {
+    s: "नास्ति परिश्रमसमं धनम्।",
+    h: "मेहनत जैसा कोई धन नहीं।",
+    e: "There is no wealth like hard work."
+  },
+  {
+    s: "आत्मदीपो भव।",
+    h: "स्वयं अपने प्रकाश बनो।",
+    e: "Be your own light."
+  },
+  {
+    s: "बुद्धिर्बलं बलवताम्।",
+    h: "बुद्धि सबसे बड़ी शक्ति है।",
+    e: "Wisdom is the greatest strength."
+  },
+  {
+    s: "नास्ति मातृसमा छाया।",
+    h: "माता जैसी छाया कोई नहीं।",
+    e: "There is no shelter like a mother."
+  },
+  {
+    s: "नास्ति पितृसमो गुरु:।",
+    h: "पिता जैसा गुरु कोई नहीं।",
+    e: "There is no teacher like a father."
+  },
+  {
+    s: "प्रियवाक्यप्रदानेन सर्वे तुष्यन्ति जन्तवः।",
+    h: "मधुर वचन सभी को प्रिय लगते हैं।",
+    e: "Kind words please everyone."
+  },
+  {
+    s: "सत्सङ्गात् भवति सुबुद्धिः।",
+    h: "अच्छी संगति से अच्छी बुद्धि मिलती है।",
+    e: "Good company brings wisdom."
+  },
+  {
+    s: "लोके सेवा परो धर्मः।",
+    h: "सेवा सबसे बड़ा धर्म है।",
+    e: "Service is the highest duty."
+  },
+  {
+    s: "सुखदुःखे समे कृत्वा।",
+    h: "सुख और दुःख में समान रहो।",
+    e: "Remain balanced in joy and sorrow."
+  },
+  {
+    s: "योगः कर्मसु कौशलम्।",
+    h: "कर्म में उत्कृष्टता ही योग है।",
+    e: "Excellence in action is yoga."
+  },
+  {
+    s: "नास्ति शान्तिसमं सुखम्।",
+    h: "शांति से बढ़कर कोई सुख नहीं।",
+    e: "There is no happiness greater than peace."
+  },
+  {
+    s: "शुचिता जीवनस्य भूषणम्।",
+    h: "पवित्रता जीवन का आभूषण है।",
+    e: "Purity adorns life."
+  },
+  {
+    s: "विद्वान् सर्वत्र पूज्यते।",
+    h: "विद्वान व्यक्ति हर जगह सम्मान पाता है।",
+    e: "A learned person is respected everywhere."
+  },
+  {
+    s: "नास्ति मित्रसमः बन्धुः।",
+    h: "सच्चा मित्र सबसे बड़ा साथी होता है।",
+    e: "There is no companion like a true friend."
+  },
+  {
+    s: "तृष्णा दुःखस्य कारणम्।",
+    h: "अत्यधिक इच्छा दुःख का कारण है।",
+    e: "Excessive desire causes suffering."
+  },
+  {
+    s: "स्वच्छता स्वास्थ्यस्य मूलम्।",
+    h: "स्वच्छता स्वास्थ्य की नींव है।",
+    e: "Cleanliness is the foundation of health."
+  },
+  {
+    s: "अभ्यासेन सिद्धिः।",
+    h: "निरंतर अभ्यास से सफलता मिलती है।",
+    e: "Practice leads to perfection."
+  },
+  {
+    s: "सर्वे भवन्तु सुखिनः।",
+    h: "सभी सुखी रहें।",
+    e: "May all be happy."
+  },
+  {
+    s: "सर्वे सन्तु निरामयाः।",
+    h: "सभी रोगमुक्त रहें।",
+    e: "May all be free from illness."
+  },
+  {
+    s: "मा कश्चिद्दुःखभाग्भवेत्।",
+    h: "कोई भी दुःखी न हो।",
+    e: "May no one suffer."
+  },
+  {
+    s: "आरोग्यं परमं धनम्।",
+    h: "स्वास्थ्य सबसे बड़ा धन है।",
+    e: "Health is the greatest wealth."
+  },
+  {
+    s: "स्वल्पमपि ज्ञानं महत्त्वपूर्णम्।",
+    h: "थोड़ा ज्ञान भी मूल्यवान होता है।",
+    e: "Even a little knowledge is valuable."
+  },
+  {
+    s: "मधुरवचनं अमृतम्।",
+    h: "मीठे शब्द अमृत के समान होते हैं।",
+    e: "Sweet words are like nectar."
+  },
+  {
+    s: "अक्रोधः परमं सुखम्।",
+    h: "क्रोध छोड़ना सबसे बड़ा सुख है।",
+    e: "Freedom from anger brings peace."
+  },
+  {
+    s: "नास्ति दानसमं पुण्यम्।",
+    h: "दान से बढ़कर कोई पुण्य नहीं।",
+    e: "No virtue surpasses charity."
+  },
+  {
+    s: "आलस्यं हि मनुष्याणां शरीरस्थो महान् रिपुः।",
+    h: "आलस्य मनुष्य का सबसे बड़ा शत्रु है।",
+    e: "Laziness is man's greatest enemy."
+  },
+  {
+    s: "स्वकर्मणा तमभ्यर्च्य सिद्धिं विन्दति मानवः।",
+    h: "अपने कर्म से ही सफलता मिलती है।",
+    e: "One attains success through one's own work."
+  },
+  {
+    s: "संयमः श्रेष्ठं बलम्।",
+    h: "संयम सबसे बड़ी शक्ति है।",
+    e: "Self-control is true strength."
+  },
+  {
+    s: "श्रमेण सर्वं साध्यते।",
+    h: "मेहनत से सब कुछ प्राप्त किया जा सकता है।",
+    e: "Hard work makes everything possible."
+  },
+  {
+    s: "आशा जीवनस्य ज्योतिः।",
+    h: "आशा जीवन की रोशनी है।",
+    e: "Hope is the light of life."
+  },
+  {
+    s: "नास्ति क्षमासमं तपः।",
+    h: "क्षमा से बड़ा कोई तप नहीं।",
+    e: "There is no penance greater than forgiveness."
+  },
+  {
+    s: "उत्तमं चरितं धनम्।",
+    h: "अच्छा चरित्र सबसे बड़ा धन है।",
+    e: "Good character is true wealth."
+  },
+  {
+    s: "सदाचारः सुखस्य मूलम्।",
+    h: "सदाचार सुख का आधार है।",
+    e: "Good conduct is the root of happiness."
+  },
+  {
+    s: "नास्ति मैत्रीसमा संपत्।",
+    h: "मित्रता सबसे बड़ी संपत्ति है।",
+    e: "Friendship is the greatest treasure."
+  },
+  {
+    s: "प्रज्ञा परमं धनम्।",
+    h: "बुद्धिमत्ता सबसे बड़ा धन है।",
+    e: "Wisdom is the greatest wealth."
+  },
+  {
+    s: "भवतु सर्वमङ्गलम्।",
+    h: "सबका मंगल हो।",
+    e: "May all be blessed."
+  },
+  {
+    s: "नास्ति प्रेमसमं बलम्।",
+    h: "प्रेम सबसे बड़ी शक्ति है।",
+    e: "Love is the greatest power."
+  },
+  {
+    s: "सत्कर्मणा कीर्तिः।",
+    h: "अच्छे कर्म से यश मिलता है।",
+    e: "Good deeds bring honor."
+  },
+  {
+    s: "जीवनं सत्कर्मभिः शोभते।",
+    h: "जीवन अच्छे कर्मों से सुंदर बनता है।",
+    e: "Life shines through noble deeds."
+  },
+  {
+    s: "आत्मज्ञानं परमं ज्ञानम्।",
+    h: "आत्मज्ञान सर्वोच्च ज्ञान है।",
+    e: "Self-knowledge is the highest knowledge."
+  },
+  {
+    s: "सत्पथे गच्छ।",
+    h: "सदैव सही मार्ग पर चलो।",
+    e: "Always walk the righteous path."
+  },
+  {
+    s: "जीवेम शरदः शतम्।",
+    h: "हम सौ वर्षों तक स्वस्थ जीवन जिएँ।",
+    e: "May we live a hundred fruitful years."
+  },
+  {
+    s: "उपदेशो हि मूर्खाणां प्रकोपाय न शान्तये।",
+    h: "मूर्ख को उपदेश देने से वह शांत नहीं, बल्कि क्रोधित होता है।",
+    e: "Advice to a fool often brings anger, not wisdom."
+  },
+  {
+    s: "नरस्याभरणं रूपं रूपस्याभरणं गुणः।",
+    h: "मनुष्य का आभूषण रूप है, और रूप का आभूषण गुण हैं।",
+    e: "Beauty adorns a person, but virtue adorns beauty."
+  },
+  {
+    s: "गुणा: सर्वत्र पूज्यन्ते।",
+    h: "गुणों का हर स्थान पर सम्मान होता है।",
+    e: "Virtues are honored everywhere."
+  },
+  {
+    s: "नास्ति बुद्धिमतां शत्रुः।",
+    h: "बुद्धिमान का कोई शत्रु नहीं होता।",
+    e: "The wise have no true enemies."
+  },
+  {
+    s: "सत्सङ्गः स्वर्गवासः।",
+    h: "सज्जनों की संगति स्वर्ग के समान है।",
+    e: "The company of the noble is like heaven."
+  },
+  {
+    s: "दुर्जनः परिहर्तव्यः।",
+    h: "दुष्ट लोगों से दूर रहना चाहिए।",
+    e: "Avoid the company of the wicked."
+  },
+  {
+    s: "विद्या विवादाय धनं मदाय।",
+    h: "दुष्ट के हाथों में ज्ञान विवाद और धन अहंकार का कारण बनता है।",
+    e: "Knowledge and wealth can fuel pride in the unwise."
+  },
+  {
+    s: "फलिनो वृक्षा नम्राः भवन्ति।",
+    h: "फलदार वृक्ष सदैव झुके रहते हैं।",
+    e: "Fruitful trees always bend with humility."
+  },
+  {
+    s: "अति सर्वत्र वर्जयेत्।",
+    h: "हर चीज़ की अति से बचना चाहिए।",
+    e: "Excess should always be avoided."
+  },
+  {
+    s: "साहसे श्रीः प्रतिवसति।",
+    h: "सफलता साहसी लोगों के साथ रहती है।",
+    e: "Fortune favors the courageous."
+  },
+  {
+    s: "यथा राजा तथा प्रजा।",
+    h: "जैसा राजा, वैसी प्रजा।",
+    e: "As the ruler, so the people."
+  },
+  {
+    s: "नास्ति मोहसमो रिपुः।",
+    h: "मोह जैसा कोई शत्रु नहीं।",
+    e: "There is no enemy like attachment."
+  },
+  {
+    s: "कामः क्रोधस्तथा लोभः त्याज्याः।",
+    h: "काम, क्रोध और लोभ का त्याग करना चाहिए।",
+    e: "Desire, anger, and greed should be abandoned."
+  },
+  {
+    s: "अनित्यं असुखं लोकम्।",
+    h: "यह संसार नश्वर और दुःखमय है।",
+    e: "This world is temporary and imperfect."
+  },
+  {
+    s: "विनाशकाले विपरीतबुद्धिः।",
+    h: "विनाश के समय बुद्धि विपरीत हो जाती है।",
+    e: "When destruction nears, judgment fails."
+  },
+  {
+    s: "सर्वं ज्ञानप्लवेनैव।",
+    h: "ज्ञान जीवन का महान सहारा है।",
+    e: "Knowledge is life's greatest support."
+  },
+  {
+    s: "नास्त्युत्साहात्परं बलम्।",
+    h: "उत्साह से बड़ी कोई शक्ति नहीं।",
+    e: "There is no strength greater than enthusiasm."
+  },
+  {
+    s: "आत्मानं विद्धि।",
+    h: "स्वयं को जानो।",
+    e: "Know yourself."
+  },
+  {
+    s: "गुरुः साक्षात् परं ब्रह्म।",
+    h: "गुरु परम सत्य का स्वरूप है।",
+    e: "The teacher is the embodiment of the Supreme."
+  },
+  {
+    s: "विद्या मित्रं प्रवासेषु।",
+    h: "विदेश में ज्ञान ही सच्चा मित्र होता है।",
+    e: "Knowledge is a friend while away from home."
+  },
+  {
+    s: "धनं मित्रं गृहेषु च।",
+    h: "घर में धन उपयोगी मित्र है।",
+    e: "Wealth is useful at home."
+  },
+  {
+    s: "व्याधितस्यौषधं मित्रम्।",
+    h: "रोगी का मित्र औषधि होती है।",
+    e: "Medicine is the friend of the sick."
+  },
+  {
+    s: "धर्मो मित्रं मृतस्य च।",
+    h: "मृत्यु के बाद धर्म ही साथ जाता है।",
+    e: "Only righteousness follows after death."
+  },
+  {
+    s: "उत्साहो बलवानार्यः।",
+    h: "उत्साह महान शक्ति है।",
+    e: "Enthusiasm is mighty."
+  },
+  {
+    s: "नास्ति सत्यसमं तपः।",
+    h: "सत्य से बढ़कर कोई तप नहीं।",
+    e: "There is no penance greater than truth."
+  },
+  {
+    s: "प्रियं च नानृतं ब्रूयात्।",
+    h: "मधुर बोलो, पर असत्य नहीं।",
+    e: "Speak pleasantly, but never falsely."
+  },
+  {
+    s: "कालेन सर्वमवाप्नोति।",
+    h: "समय आने पर सब प्राप्त होता है।",
+    e: "Everything comes in its proper time."
+  },
+  {
+    s: "दानेन पाणिर्न तु कङ्कणेन।",
+    h: "हाथ की शोभा दान से होती है, कंगन से नहीं।",
+    e: "Hands are adorned by charity, not bracelets."
+  },
+  {
+    s: "श्रुतेन श्रोत्रं न कुण्डलेन।",
+    h: "कानों की शोभा ज्ञान से होती है, आभूषण से नहीं।",
+    e: "Ears are adorned by learning, not earrings."
+  },
+  {
+    s: "विभाति कायः करुणापराणाम्।",
+    h: "दयालु व्यक्ति का जीवन ही चमकता है।",
+    e: "Compassion makes a person truly radiant."
+  },
+  {
+    s: "स्वभावो दुरतिक्रमः।",
+    h: "स्वभाव बदलना कठिन होता है।",
+    e: "One's nature is difficult to change."
+  },
+  {
+    s: "सज्जनाः परहिते रताः।",
+    h: "सज्जन सदैव दूसरों के हित में लगे रहते हैं।",
+    e: "The noble delight in helping others."
+  },
+  {
+    s: "नास्ति धर्मात्परं मित्रम्।",
+    h: "धर्म से बड़ा कोई मित्र नहीं।",
+    e: "There is no friend greater than righteousness."
+  },
+  {
+    s: "सत्येन धार्यते पृथ्वी।",
+    h: "सत्य के आधार पर ही संसार टिका है।",
+    e: "The world stands upon truth."
+  },
+  {
+    s: "शमो हि परमं सुखम्।",
+    h: "मन की शांति सबसे बड़ा सुख है।",
+    e: "Inner peace is the highest happiness."
+  },
+  {
+    s: "धृतिर्मूलं विजयस्य।",
+    h: "धैर्य विजय की जड़ है।",
+    e: "Steadfastness is the root of victory."
+  },
+  {
+    s: "प्रज्ञया वर्धते यशः।",
+    h: "बुद्धिमत्ता से यश बढ़ता है।",
+    e: "Wisdom increases one's honor."
+  },
+  {
+    s: "कर्मणा जायते जन्तुः।",
+    h: "मनुष्य अपने कर्मों से पहचाना जाता है।",
+    e: "A person is known by their actions."
+  },
+  {
+    s: "मित्रपरीक्षा विपत्तौ।",
+    h: "सच्चे मित्र की पहचान संकट में होती है।",
+    e: "A friend is tested in adversity."
+  },
+  {
+    s: "दया सर्वभूतेषु।",
+    h: "सभी प्राणियों पर दया रखो।",
+    e: "Show compassion to all beings."
+  },
+  {
+    s: "सुखार्थिनः कुतो विद्या।",
+    h: "जो केवल सुख चाहता है, उसे ज्ञान नहीं मिलता।",
+    e: "One seeking only comfort cannot gain knowledge."
+  },
+  {
+    s: "विद्यार्थिनः कुतः सुखम्।",
+    h: "विद्यार्थी को आराम नहीं, परिश्रम करना चाहिए।",
+    e: "A true student cannot seek constant comfort."
+  },
+  {
+    s: "नास्ति ज्ञानात्परं सुखम्।",
+    h: "ज्ञान से बढ़कर कोई सुख नहीं।",
+    e: "There is no joy greater than knowledge."
+  },
+  {
+    s: "समत्वं योग उच्यते।",
+    h: "समभाव ही योग है।",
+    e: "Equanimity is called yoga."
+  },
+  {
+    s: "यद्भावं तद्भवति।",
+    h: "जैसी सोच, वैसा जीवन।",
+    e: "As you think, so you become."
+  },
+  {
+    s: "धर्मेण हीनाः पशुभिः समानाः।",
+    h: "धर्म के बिना मनुष्य पशु के समान है।",
+    e: "Without righteousness, humans are like beasts."
+  },
+  {
+    s: "विद्या अमृतमश्नुते।",
+    h: "ज्ञान अमरता की ओर ले जाता है।",
+    e: "Knowledge leads toward immortality."
+  },
+  {
+    s: "सत्यं शिवं सुन्दरम्।",
+    h: "सत्य ही मंगलमय और सुंदर है।",
+    e: "Truth is auspicious and beautiful."
+  },
+  {
+    s: "नियतं कुरु कर्म त्वम्।",
+    h: "अपने कर्तव्य का नियमित पालन करो।",
+    e: "Perform your prescribed duty."
+  },
+  {
+    s: "श्रेयान् स्वधर्मो विगुणः।",
+    h: "अपना कर्तव्य, चाहे साधारण हो, श्रेष्ठ है।",
+    e: "Better one's own duty, even if imperfect."
+  },
+  {
+    s: "यतो ज्ञानं ततो प्रकाशः।",
+    h: "जहाँ ज्ञान है, वहाँ प्रकाश है।",
+    e: "Where there is knowledge, there is light."
+  },
+  {
+    s: "सद्भिः सह वसेत्।",
+    h: "सज्जनों के साथ रहना चाहिए।",
+    e: "Live in the company of the virtuous."
+  },
+  {
+    s: "नित्यं स्वाध्यायः कार्यः।",
+    h: "प्रतिदिन अध्ययन करना चाहिए।",
+    e: "Study should be practiced daily."
+  },
+  {
+    s: "प्रयत्नः सफलतायाः कारणम्।",
+    h: "प्रयत्न सफलता का कारण है।",
+    e: "Effort is the cause of success."
+  },
+  {
+    s: "धर्मेण जीवनं शोभते।",
+    h: "धर्म से जीवन सुंदर बनता है।",
+    e: "Life is beautified by righteousness."
+  },
+  {
+    s: "विवेकः परमः मित्रम्।",
+    h: "विवेक सबसे बड़ा मित्र है।",
+    e: "Wisdom is the greatest friend."
+  },
+  {
+    s: "ज्ञानेन तमो नश्यति।",
+    h: "ज्ञान से अज्ञान का अंधकार मिटता है।",
+    e: "Knowledge destroys the darkness of ignorance."
+  },
+  {
+    s: "सद्विचारः जीवनस्य दीपः।",
+    h: "सद्विचार जीवन का दीपक है।",
+    e: "Good thoughts are the lamp of life."
+  },
+  {
+    s: "प्रेम सर्वान् जयति।",
+    h: "प्रेम सबको जीत लेता है।",
+    e: "Love conquers all."
+  },
+  {
+    s: "सत्येन मार्गः प्रकाशते।",
+    h: "सत्य से मार्ग प्रकाशित होता है।",
+    e: "Truth illuminates the path."
+  },
+  {
+    s: "ज्ञानं नित्यं वर्धते।",
+    h: "ज्ञान निरंतर बढ़ता रहता है।",
+    e: "Knowledge grows continuously."
+  },
+  {
+    s: "सदाचारेण यशः लभ्यते।",
+    h: "सदाचार से सम्मान मिलता है।",
+    e: "Honor is earned through good conduct."
+  },
+  {
+    s: "धैर्यं विजयस्य आधारः।",
+    h: "धैर्य विजय का आधार है।",
+    e: "Patience is the foundation of victory."
+  },
+  {
+    s: "शुद्धं मनः सुखस्य मूलम्।",
+    h: "शुद्ध मन ही सुख का आधार है।",
+    e: "A pure mind is the root of happiness."
+  },
+  {
+    s: "मैत्र्या जगत् सुन्दरम्।",
+    h: "मित्रता से संसार सुंदर बनता है।",
+    e: "Friendship makes the world beautiful."
+  },
+  {
+    s: "सत्कर्म जीवनस्य भूषणम्।",
+    h: "अच्छे कर्म जीवन का आभूषण हैं।",
+    e: "Good deeds adorn life."
+  },
+  {
+    s: "विद्या प्रकाशस्य कारणम्।",
+    h: "विद्या प्रकाश का स्रोत है।",
+    e: "Learning is the source of enlightenment."
+  },
+  {
+    s: "वाणी रत्नात् अपि श्रेष्ठा।",
+    h: "मधुर वाणी रत्नों से भी श्रेष्ठ है।",
+    e: "Kind speech is more precious than jewels."
+  },
+  {
+    s: "श्रमः सर्वफलप्रदः।",
+    h: "मेहनत हर प्रकार का फल देती है।",
+    e: "Hard work bears every kind of fruit."
+  },
+  {
+    s: "सत्यमूलं विश्वासः।",
+    h: "विश्वास का आधार सत्य है।",
+    e: "Truth is the foundation of trust."
+  },
+  {
+    s: "संयमः सुखस्य द्वारम्।",
+    h: "संयम सुख का द्वार है।",
+    e: "Self-restraint is the gateway to happiness."
+  },
+  {
+    s: "प्रज्ञा जीवनस्य नेत्रम्।",
+    h: "बुद्धिमत्ता जीवन की आँख है।",
+    e: "Wisdom is the eye of life."
+  },
+  {
+    s: "उत्साहः कार्यसिद्धये।",
+    h: "उत्साह से कार्य सिद्ध होते हैं।",
+    e: "Enthusiasm leads to accomplishment."
+  },
+  {
+    s: "गुणैः मानवः महान् भवति।",
+    h: "गुणों से मनुष्य महान बनता है।",
+    e: "A person becomes great through virtues."
+  },
+  {
+    s: "आशया जीवनं चलति।",
+    h: "आशा से जीवन चलता है।",
+    e: "Life moves forward with hope."
+  },
+  {
+    s: "करुणा मानवस्य विभूषणम्।",
+    h: "करुणा मनुष्य का आभूषण है।",
+    e: "Compassion is humanity's ornament."
+  },
+  {
+    s: "सद्भावः शान्तिं जनयति।",
+    h: "सद्भावना शांति लाती है।",
+    e: "Goodwill brings peace."
+  },
+  {
+    s: "सत्पुरुषाः दीपवत् भवन्ति।",
+    h: "सज्जन दीपक के समान होते हैं।",
+    e: "Noble people are like lamps."
+  },
+  {
+    s: "नम्रता महत्त्वस्य लक्षणम्।",
+    h: "विनम्रता महानता की पहचान है।",
+    e: "Humility is the mark of greatness."
+  },
+  {
+    s: "कर्मणा तेजः वर्धते।",
+    h: "कर्म से तेज बढ़ता है।",
+    e: "Action enhances one's brilliance."
+  },
+  {
+    s: "आत्मबलं सर्वश्रेष्ठम्।",
+    h: "आत्मबल सबसे बड़ी शक्ति है।",
+    e: "Inner strength is the greatest power."
+  },
+  {
+    s: "सद्वाणी हृदयं स्पृशति।",
+    h: "अच्छी वाणी हृदय को छू लेती है।",
+    e: "Kind words touch the heart."
+  },
+  {
+    s: "गुणः धनात् श्रेष्ठः।",
+    h: "गुण धन से श्रेष्ठ हैं।",
+    e: "Virtue is greater than wealth."
+  },
+  {
+    s: "विवेकेन जयः।",
+    h: "विवेक से विजय मिलती है।",
+    e: "Victory comes through wisdom."
+  },
+  {
+    s: "सत्पथः सुखाय भवति।",
+    h: "सही मार्ग सुख देता है।",
+    e: "The righteous path brings happiness."
+  },
+  {
+    s: "शान्तिः परमा सम्पत्।",
+    h: "शांति सबसे बड़ी संपत्ति है।",
+    e: "Peace is the greatest treasure."
+  },
+  {
+    s: "साहसं जीवनस्य शोभा।",
+    h: "साहस जीवन की शोभा है।",
+    e: "Courage beautifies life."
+  },
+  {
+    s: "सत्कल्पः सफलतायाः बीजम्।",
+    h: "अच्छा संकल्प सफलता का बीज है।",
+    e: "A noble resolve is the seed of success."
+  },
+  {
+    s: "ज्ञानेन जीवनं समृद्धम्।",
+    h: "ज्ञान जीवन को समृद्ध बनाता है।",
+    e: "Knowledge enriches life."
+  },
+  {
+    s: "सौजन्यं सर्वत्र शोभते।",
+    h: "शिष्टता हर जगह शोभा देती है।",
+    e: "Courtesy shines everywhere."
+  },
+  {
+    s: "विश्वासः सम्बन्धानां मूलम्।",
+    h: "विश्वास संबंधों की नींव है।",
+    e: "Trust is the foundation of relationships."
+  },
+  {
+    s: "दया हृदयस्य शक्ति:।",
+    h: "दया हृदय की शक्ति है।",
+    e: "Compassion is the strength of the heart."
+  },
+  {
+    s: "सततं शिक्षेत।",
+    h: "सदैव सीखते रहो।",
+    e: "Keep learning always."
+  },
+  {
+    s: "आनन्दः अन्तःकरणे वसति।",
+    h: "सच्चा आनंद भीतर रहता है।",
+    e: "True joy resides within."
+  },
+  {
+    s: "निष्ठा सिद्धेः मार्गः।",
+    h: "निष्ठा सफलता का मार्ग है।",
+    e: "Dedication is the path to success."
+  },
+  {
+    s: "स्वप्नाः प्रयत्नेन सिद्ध्यन्ति।",
+    h: "सपने प्रयास से पूरे होते हैं।",
+    e: "Dreams are fulfilled through effort."
+  },
+  {
+    s: "क्षमया मित्राणि वर्धन्ते।",
+    h: "क्षमा से मित्रता बढ़ती है।",
+    e: "Forgiveness strengthens friendships."
+  },
+  {
+    s: "सद्गुणाः अमूल्याः।",
+    h: "सद्गुण अमूल्य होते हैं।",
+    e: "Virtues are priceless."
+  },
+  {
+    s: "जीवनं सेवया पवित्रम्।",
+    h: "सेवा से जीवन पवित्र बनता है।",
+    e: "Service sanctifies life."
+  },
+  {
+    s: "आत्मविश्वासः विजयद्वारम्।",
+    h: "आत्मविश्वास विजय का द्वार है।",
+    e: "Self-confidence is the gateway to victory."
+  },
+  {
+    s: "सद्बुद्धिः सर्वश्रेष्ठा।",
+    h: "सद्बुद्धि सबसे श्रेष्ठ है।",
+    e: "Right wisdom is the greatest treasure."
+  },
+  {
+    s: "विचारः कर्मणः पूर्वम्।",
+    h: "कर्म से पहले विचार आवश्यक है।",
+    e: "Thought must precede action."
+  },
+  {
+    s: "मौनं ज्ञानस्य भूषणम्।",
+    h: "मौन ज्ञान का आभूषण है।",
+    e: "Silence adorns wisdom."
+  },
+  {
+    s: "सत्ये स्थितिः श्रेयसी।",
+    h: "सत्य पर टिके रहना श्रेष्ठ है।",
+    e: "Standing by truth is noble."
+  },
+  {
+    s: "विनयः सर्वत्र शोभते।",
+    h: "विनम्रता हर स्थान पर शोभा देती है।",
+    e: "Humility shines everywhere."
+  },
+  {
+    s: "ज्ञानदीपः न निर्वाति।",
+    h: "ज्ञान का दीपक कभी नहीं बुझता।",
+    e: "The lamp of knowledge never fades."
+  },
+  {
+    s: "सदिच्छा सिद्धिमावहति।",
+    h: "अच्छी इच्छा सफलता लाती है।",
+    e: "Good intentions lead to success."
+  },
+  {
+    s: "बुद्ध्या बलं वर्धते।",
+    h: "बुद्धि से शक्ति बढ़ती है।",
+    e: "Wisdom strengthens power."
+  },
+  {
+    s: "करुणया हृदयं जयति।",
+    h: "करुणा से हृदय जीता जाता है।",
+    e: "Compassion wins hearts."
+  },
+  {
+    s: "सत्यमार्गः सुरक्षितः।",
+    h: "सत्य का मार्ग सुरक्षित होता है।",
+    e: "The path of truth is secure."
+  },
+  {
+    s: "सद्गुणैः कीर्तिर्भवति।",
+    h: "सद्गुणों से यश प्राप्त होता है।",
+    e: "Virtues bring lasting honor."
+  },
+  {
+    s: "स्वाध्यायः नित्यवर्धनम्।",
+    h: "स्वाध्याय निरंतर विकास देता है।",
+    e: "Self-study ensures constant growth."
+  },
+  {
+    s: "कर्म दीपः जीवनस्य।",
+    h: "कर्म जीवन का दीपक है।",
+    e: "Action is the lamp of life."
+  },
+  {
+    s: "धैर्येण पर्वताः अपि लङ्घ्यन्ते।",
+    h: "धैर्य से बड़े लक्ष्य भी प्राप्त होते हैं।",
+    e: "Patience conquers even mountains."
+  },
+  {
+    s: "श्रद्धा ज्ञानस्य द्वारम्।",
+    h: "श्रद्धा ज्ञान का द्वार है।",
+    e: "Faith is the doorway to knowledge."
+  },
+  {
+    s: "प्रज्ञया जीवनं दीप्तम्।",
+    h: "बुद्धिमत्ता जीवन को प्रकाशित करती है।",
+    e: "Wisdom illuminates life."
+  },
+  {
+    s: "शुभचिन्तनं सुखाय।",
+    h: "शुभ विचार सुख देते हैं।",
+    e: "Noble thoughts bring happiness."
+  },
+  {
+    s: "सत्सङ्गः प्रेरणायै।",
+    h: "अच्छी संगति प्रेरणा देती है।",
+    e: "Good company inspires."
+  },
+  {
+    s: "अनुशासनं प्रगतये।",
+    h: "अनुशासन प्रगति का आधार है।",
+    e: "Discipline leads to progress."
+  },
+  {
+    s: "उत्साहः जीवने शक्तिः।",
+    h: "उत्साह जीवन की शक्ति है।",
+    e: "Enthusiasm is the power of life."
+  },
+  {
+    s: "सज्जनता महद्भूषणम्।",
+    h: "सज्जनता महान आभूषण है।",
+    e: "Nobility is life's finest ornament."
+  },
+  {
+    s: "ज्ञानं मुक्तेः साधनम्।",
+    h: "ज्ञान मुक्ति का साधन है।",
+    e: "Knowledge is the means to liberation."
+  },
+  {
+    s: "स्वकर्म परमं पूजनम्।",
+    h: "अपना कर्म ही सर्वोत्तम पूजा है।",
+    e: "One's work is the highest worship."
+  },
+  {
+    s: "सततप्रयत्नः जयति।",
+    h: "निरंतर प्रयास ही जीतता है।",
+    e: "Persistent effort always wins."
+  },
+  {
+    s: "मृदुवाणी सुखप्रदा।",
+    h: "मधुर वाणी सुख देती है।",
+    e: "Gentle speech brings joy."
+  },
+  {
+    s: "स्नेहः जीवनस्य माधुर्यम्।",
+    h: "स्नेह जीवन की मिठास है।",
+    e: "Affection is the sweetness of life."
+  },
+  {
+    s: "शान्तचित्तः सुखी भवति।",
+    h: "शांत मन वाला व्यक्ति सुखी रहता है।",
+    e: "A peaceful mind lives happily."
+  },
+  {
+    s: "निष्ठया सिद्धिः भवति।",
+    h: "निष्ठा से सफलता मिलती है।",
+    e: "Dedication leads to success."
+  },
+  {
+    s: "सौहार्दं बलवत्तरम्।",
+    h: "सौहार्द सबसे बड़ी शक्ति है।",
+    e: "Harmony is great strength."
+  },
+  {
+    s: "सद्वृत्तिः श्रेयस्करी।",
+    h: "अच्छा आचरण कल्याणकारी है।",
+    e: "Good conduct brings well-being."
+  },
+  {
+    s: "विवेकदीपः मार्गदर्शकः।",
+    h: "विवेक जीवन का मार्गदर्शक है।",
+    e: "Wisdom is life's guiding light."
+  },
+  {
+    s: "परिश्रमः परमं साधनम्।",
+    h: "मेहनत सबसे बड़ा साधन है।",
+    e: "Hard work is the greatest tool."
+  },
+  {
+    s: "आत्मबलं न पराजयते।",
+    h: "आत्मबल कभी पराजित नहीं होता।",
+    e: "Inner strength never surrenders."
+  },
+  {
+    s: "प्रेम्णा लोकः सुन्दरः।",
+    h: "प्रेम से संसार सुंदर बनता है।",
+    e: "Love beautifies the world."
+  },
+  {
+    s: "क्षमया मनः विशुद्ध्यति।",
+    h: "क्षमा से मन शुद्ध होता है।",
+    e: "Forgiveness purifies the heart."
+  },
+  {
+    s: "सदाशयः प्रियः भवति।",
+    h: "अच्छे विचार वाला सबको प्रिय होता है।",
+    e: "A noble-hearted person is loved by all."
+  },
+  {
+    s: "ज्ञानरत्नं दुर्लभम्।",
+    h: "ज्ञान का रत्न दुर्लभ है।",
+    e: "The jewel of knowledge is rare."
+  },
+  {
+    s: "समयपालनं श्रेष्ठम्।",
+    h: "समय का पालन सर्वोत्तम है।",
+    e: "Punctuality is excellence."
+  },
+  {
+    s: "सत्यवचनं पवित्रम्।",
+    h: "सत्य वचन पवित्र होते हैं।",
+    e: "Truthful words are sacred."
+  },
+  {
+    s: "शुद्धभावः देवतुल्यः।",
+    h: "शुद्ध भावना दिव्यता के समान है।",
+    e: "Pure intentions are divine."
+  },
+  {
+    s: "सन्तोषे समृद्धिः।",
+    h: "संतोष में ही समृद्धि है।",
+    e: "Contentment is true prosperity."
+  },
+  {
+    s: "प्रयत्नेन गौरवम्।",
+    h: "प्रयास से सम्मान मिलता है।",
+    e: "Effort earns respect."
+  },
+  {
+    s: "जीवनं ज्ञानयात्रा।",
+    h: "जीवन ज्ञान की यात्रा है।",
+    e: "Life is a journey of learning."
+  },
+  {
+    s: "स्वच्छमनः सुखहेतुः।",
+    h: "स्वच्छ मन सुख का कारण है।",
+    e: "A clear mind brings happiness."
+  },
+  {
+    s: "उदारता मानवस्य शोभा।",
+    h: "उदारता मनुष्य की शोभा है।",
+    e: "Generosity is the beauty of humanity."
+  },
+  {
+    s: "कर्मसु न प्रमादः।",
+    h: "कर्तव्य में कभी लापरवाही न करो।",
+    e: "Never be careless in your duties."
+  },
+  {
+    s: "सद्भावेन जयः।",
+    h: "सद्भावना से विजय मिलती है।",
+    e: "Victory comes through goodwill."
+  },
+  {
+    s: "जीवने धैर्यमावश्यकम्।",
+    h: "जीवन में धैर्य आवश्यक है।",
+    e: "Patience is essential in life."
+  },
+  {
+    s: "सत्प्रेरणा जीवनं परिवर्तयति।",
+    h: "अच्छी प्रेरणा जीवन बदल देती है।",
+    e: "Right inspiration transforms life."
+  },
+  {
+    s: "ज्ञानमेव प्रकाशः।",
+    h: "ज्ञान ही वास्तविक प्रकाश है।",
+    e: "Knowledge alone is true light."
+  },
+  {
+    s: "सत्यपथः श्रेयस्करः।",
+    h: "सत्य का मार्ग सर्वोत्तम है।",
+    e: "The path of truth is the noblest."
+  },
+  {
+    s: "गुणाः जीवनस्य भूषणानि।",
+    h: "गुण जीवन के आभूषण हैं।",
+    e: "Virtues are the ornaments of life."
+  },
+  {
+    s: "स्मितं सर्वेषां प्रियं भवति।",
+    h: "मुस्कान सभी को प्रिय होती है।",
+    e: "A smile is loved by everyone."
+  },
+  {
+    s: "निरन्तरं शिक्षेत।",
+    h: "सदैव सीखते रहो।",
+    e: "Keep learning continuously."
+  },
+  {
+    s: "आत्मसंयमः विजयस्य मूलम्।",
+    h: "आत्मसंयम विजय की नींव है।",
+    e: "Self-control is the root of victory."
+  },
+  {
+    s: "विवेकः सर्वदा रक्षति।",
+    h: "विवेक सदैव रक्षा करता है।",
+    e: "Wisdom always protects."
+  },
+  {
+    s: "सद्भावः मैत्रीं जनयति।",
+    h: "सद्भावना मित्रता उत्पन्न करती है।",
+    e: "Goodwill creates friendship."
+  },
+  {
+    s: "उत्साहः जीवनस्य प्रेरणा।",
+    h: "उत्साह जीवन की प्रेरणा है।",
+    e: "Enthusiasm inspires life."
+  },
+  {
+    s: "वाणी हृदयस्य दर्पणः।",
+    h: "वाणी हृदय का दर्पण है।",
+    e: "Speech is the mirror of the heart."
+  },
+  {
+    s: "सज्जनः सर्वदा नम्रः।",
+    h: "सज्जन व्यक्ति सदैव विनम्र होता है।",
+    e: "A noble person is always humble."
+  },
+  {
+    s: "सद्वृत्तिः धनात् गरीयसी।",
+    h: "अच्छा चरित्र धन से श्रेष्ठ है।",
+    e: "Good character is greater than wealth."
+  },
+  {
+    s: "धर्मः जीवनस्य आधारः।",
+    h: "धर्म जीवन का आधार है।",
+    e: "Righteousness is the foundation of life."
+  },
+  {
+    s: "ज्ञानं चेतसः शक्तिः।",
+    h: "ज्ञान मन की शक्ति है।",
+    e: "Knowledge is the strength of the mind."
+  },
+  {
+    s: "कर्म पवित्रं भवेत्।",
+    h: "कर्म सदैव पवित्र होना चाहिए।",
+    e: "Let your actions be pure."
+  },
+  {
+    s: "आत्मविश्वासः बलवत्तरः।",
+    h: "आत्मविश्वास सबसे बड़ी शक्ति है।",
+    e: "Self-confidence is immense strength."
+  },
+  {
+    s: "सदाचारेण सुखम्।",
+    h: "सदाचार से सुख प्राप्त होता है।",
+    e: "Good conduct brings happiness."
+  },
+  {
+    s: "शान्तिः हृदयस्य सम्पद्।",
+    h: "शांति हृदय की सबसे बड़ी संपत्ति है।",
+    e: "Peace is the heart's greatest wealth."
+  },
+  {
+    s: "स्वाध्यायेन प्रज्ञा वर्धते।",
+    h: "स्वाध्याय से बुद्धि बढ़ती है।",
+    e: "Self-study expands wisdom."
+  },
+  {
+    s: "सत्यमेव दीपः।",
+    h: "सत्य ही वास्तविक दीपक है।",
+    e: "Truth is the true lamp."
+  },
+  {
+    s: "निराशा न कर्तव्या।",
+    h: "कभी निराश नहीं होना चाहिए।",
+    e: "Never lose hope."
+  },
+  {
+    s: "प्रेम्णा सर्वं साध्यते।",
+    h: "प्रेम से सब कुछ संभव है।",
+    e: "Love makes everything possible."
+  },
+  {
+    s: "बुद्धिः श्रेष्ठं आयुधम्।",
+    h: "बुद्धि सबसे श्रेष्ठ अस्त्र है।",
+    e: "Wisdom is the finest weapon."
+  },
+  {
+    s: "मैत्री जीवनस्य धनम्।",
+    h: "मित्रता जीवन का धन है।",
+    e: "Friendship is life's wealth."
+  },
+  {
+    s: "सद्भिः सह चर।",
+    h: "सज्जनों के साथ चलो।",
+    e: "Walk with the virtuous."
+  },
+  {
+    s: "शीलं परमं विभूषणम्।",
+    h: "शील सबसे बड़ा आभूषण है।",
+    e: "Character is the greatest ornament."
+  },
+  {
+    s: "दृढसंकल्पः जयहेतुः।",
+    h: "दृढ़ संकल्प विजय का कारण है।",
+    e: "Firm resolve leads to victory."
+  },
+  {
+    s: "आलोकः ज्ञानात् जायते।",
+    h: "प्रकाश ज्ञान से उत्पन्न होता है।",
+    e: "Light arises from knowledge."
+  },
+  {
+    s: "श्रमः सफलतां जनयति।",
+    h: "मेहनत सफलता उत्पन्न करती है।",
+    e: "Hard work creates success."
+  },
+  {
+    s: "विश्वासेन सम्बन्धाः तिष्ठन्ति।",
+    h: "विश्वास से संबंध टिके रहते हैं।",
+    e: "Relationships stand on trust."
+  },
+  {
+    s: "क्षमाशीलः प्रियः भवति।",
+    h: "क्षमाशील व्यक्ति सबको प्रिय होता है।",
+    e: "A forgiving person is loved by all."
+  },
+  {
+    s: "उद्योगः सम्पदां मूलम्।",
+    h: "उद्योग समृद्धि की जड़ है।",
+    e: "Industry is the root of prosperity."
+  },
+  {
+    s: "विवेकेन निर्णयः कार्यः।",
+    h: "निर्णय विवेक से लेना चाहिए।",
+    e: "Decisions should be guided by wisdom."
+  },
+  {
+    s: "मङ्गलं मनसि वसेत्।",
+    h: "मन में सदैव मंगल भावना रहे।",
+    e: "May auspicious thoughts dwell in the mind."
+  },
+  {
+    s: "सज्जनवचनं हितकरम्।",
+    h: "सज्जनों की वाणी हितकारी होती है।",
+    e: "The words of the noble are beneficial."
+  },
+  {
+    s: "करुणा सुखस्य जननी।",
+    h: "करुणा सुख की जननी है।",
+    e: "Compassion is the mother of happiness."
+  },
+  {
+    s: "आशा बलस्य कारणम्।",
+    h: "आशा शक्ति का कारण है।",
+    e: "Hope is the source of strength."
+  },
+  {
+    s: "सद्भावना विजयाय।",
+    h: "सद्भावना विजय दिलाती है।",
+    e: "Goodwill leads to victory."
+  },
+  {
+    s: "ज्ञानेन जीवनं दीयते।",
+    h: "ज्ञान जीवन को दिशा देता है।",
+    e: "Knowledge gives direction to life."
+  },
+  {
+    s: "समत्वं मनसः शोभा।",
+    h: "समभाव मन की शोभा है।",
+    e: "Balance beautifies the mind."
+  },
+  {
+    s: "मधुरा वाणी मित्रकरा।",
+    h: "मधुर वाणी मित्र बनाती है।",
+    e: "Sweet speech creates friends."
+  },
+  {
+    s: "सततं प्रगच्छ।",
+    h: "सदैव आगे बढ़ते रहो।",
+    e: "Keep moving forward."
+  },
+  {
+    s: "ज्ञानं न कदापि नश्यति।",
+    h: "ज्ञान कभी नष्ट नहीं होता।",
+    e: "Knowledge never perishes."
+  },
+  {
+    s: "प्रयत्नः न व्यर्थः।",
+    h: "प्रयास कभी व्यर्थ नहीं जाता।",
+    e: "Effort is never wasted."
+  },
+  {
+    s: "धैर्येण सिद्धिः निश्चितम्।",
+    h: "धैर्य से सफलता निश्चित है।",
+    e: "Success is certain with patience."
+  },
+  {
+    s: "सज्जनहृदयं कोमलम्।",
+    h: "सज्जन का हृदय कोमल होता है।",
+    e: "The heart of the noble is gentle."
+  },
+  {
+    s: "कर्मसु श्रद्धा भवेत्।",
+    h: "अपने कर्म में श्रद्धा रखो।",
+    e: "Have faith in your work."
+  },
+  {
+    s: "सौम्यता महती शक्तिः।",
+    h: "सौम्यता महान शक्ति है।",
+    e: "Gentleness is great strength."
+  },
+  {
+    s: "जीवनं सत्यमयं भवेत्।",
+    h: "जीवन सत्य से परिपूर्ण होना चाहिए।",
+    e: "Let life be filled with truth."
+  },
+  {
+    s: "सद्गुणैः लोकः शोभते।",
+    h: "सद्गुणों से संसार सुंदर बनता है।",
+    e: "The world shines through virtue."
+  },
+  {
+    s: "आत्मविजयः महान् जयः।",
+    h: "स्वयं पर विजय सबसे बड़ी विजय है।",
+    e: "Self-mastery is the greatest victory."
+  },
+  {
+    s: "उदारता मानवस्य महिमा।",
+    h: "उदारता मनुष्य की महानता है।",
+    e: "Generosity is the greatness of humanity."
+  },
+  {
+    s: "विवेकः पथप्रदर्शकः।",
+    h: "विवेक सही मार्ग दिखाता है।",
+    e: "Wisdom shows the right path."
+  },
+  {
+    s: "आशा जीवनस्य आधारः।",
+    h: "आशा जीवन का आधार है।",
+    e: "Hope is the foundation of life."
+  },
+  {
+    s: "सद्विचाराः बलवन्तः।",
+    h: "अच्छे विचार सबसे बड़ी शक्ति हैं।",
+    e: "Noble thoughts are powerful."
+  },
+  {
+    s: "ज्ञानं चेतनायाः दीपः।",
+    h: "ज्ञान चेतना का दीपक है।",
+    e: "Knowledge is the lamp of awareness."
+  },
+  {
+    s: "धैर्येण दुःखं तरति।",
+    h: "धैर्य से दुःख पार किया जा सकता है।",
+    e: "Patience overcomes sorrow."
+  },
+  {
+    s: "शीलं जीवनस्य कान्तिः।",
+    h: "शील जीवन की सुंदरता है।",
+    e: "Character is the beauty of life."
+  },
+  {
+    s: "मित्रता हृदयस्य सम्पत्।",
+    h: "मित्रता हृदय की संपत्ति है।",
+    e: "Friendship is the wealth of the heart."
+  },
+  {
+    s: "सततप्रयासः फलदः।",
+    h: "निरंतर प्रयास फल देता है।",
+    e: "Consistent effort bears fruit."
+  },
+  {
+    s: "निष्ठा कर्मणः आत्मा।",
+    h: "निष्ठा कर्म की आत्मा है।",
+    e: "Dedication is the soul of action."
+  },
+  {
+    s: "सद्भावः लोकहिताय।",
+    h: "सद्भावना सबके हित के लिए होती है।",
+    e: "Goodwill benefits everyone."
+  },
+  {
+    s: "करुणा मनसः माधुर्यम्।",
+    h: "करुणा मन की मधुरता है।",
+    e: "Compassion is the sweetness of the heart."
+  },
+  {
+    s: "सत्यं विश्वासस्य मूलम्।",
+    h: "सत्य विश्वास की नींव है।",
+    e: "Truth is the root of trust."
+  },
+  {
+    s: "स्वाध्यायः आत्मविकासः।",
+    h: "स्वाध्याय आत्मविकास का मार्ग है।",
+    e: "Self-study leads to self-growth."
+  },
+  {
+    s: "समयः श्रेष्ठः शिक्षकः।",
+    h: "समय सबसे श्रेष्ठ शिक्षक है।",
+    e: "Time is the greatest teacher."
+  },
+  {
+    s: "सदाचारः कीर्तेः कारणम्।",
+    h: "सदाचार से यश मिलता है।",
+    e: "Good conduct earns honor."
+  },
+  {
+    s: "मौनं मनसः विश्रामः।",
+    h: "मौन मन का विश्राम है।",
+    e: "Silence is the mind's rest."
+  },
+  {
+    s: "विनयः ज्ञानस्य सौन्दर्यम्।",
+    h: "विनम्रता ज्ञान की सुंदरता है।",
+    e: "Humility is the beauty of knowledge."
+  },
+  {
+    s: "सद्गुणाः अमराः।",
+    h: "सद्गुण अमर होते हैं।",
+    e: "Virtues are immortal."
+  },
+  {
+    s: "श्रमः भाग्यस्य निर्माता।",
+    h: "मेहनत भाग्य का निर्माता है।",
+    e: "Hard work shapes destiny."
+  },
+  {
+    s: "आत्मबलं दुःखहरम्।",
+    h: "आत्मबल दुःख को दूर करता है।",
+    e: "Inner strength removes sorrow."
+  },
+  {
+    s: "उत्साहः प्रगतेः मूलम्।",
+    h: "उत्साह प्रगति की जड़ है।",
+    e: "Enthusiasm is the root of progress."
+  },
+  {
+    s: "प्रेम शान्तेः कारणम्।",
+    h: "प्रेम शांति का कारण है।",
+    e: "Love is the cause of peace."
+  },
+  {
+    s: "क्षमा हृदयस्य विजयः।",
+    h: "क्षमा हृदय की विजय है।",
+    e: "Forgiveness is the victory of the heart."
+  },
+  {
+    s: "विवेकः जीवनस्य मित्रम्।",
+    h: "विवेक जीवन का सच्चा मित्र है।",
+    e: "Wisdom is life's true friend."
+  },
+  {
+    s: "प्रज्ञा भयम् अपाकरोति।",
+    h: "बुद्धिमत्ता भय को दूर करती है।",
+    e: "Wisdom drives away fear."
+  },
+  {
+    s: "सत्यव्रतः पूज्यते।",
+    h: "सत्य का पालन करने वाला सम्मानित होता है।",
+    e: "One devoted to truth is honored."
+  },
+  {
+    s: "शुद्धचिन्तनं बलप्रदम्।",
+    h: "शुद्ध विचार शक्ति देते हैं।",
+    e: "Pure thoughts give strength."
+  },
+  {
+    s: "मैत्री सुखस्य बीजम्।",
+    h: "मित्रता सुख का बीज है।",
+    e: "Friendship is the seed of happiness."
+  },
+  {
+    s: "ज्ञानं नित्यनूतनम्।",
+    h: "ज्ञान सदैव नया होता है।",
+    e: "Knowledge is ever fresh."
+  },
+  {
+    s: "दया सर्वेषां भूषणम्।",
+    h: "दया सबका आभूषण है।",
+    e: "Compassion adorns everyone."
+  },
+  {
+    s: "सौजन्यं हृदयानि जयति।",
+    h: "शिष्टता दिल जीत लेती है।",
+    e: "Courtesy wins hearts."
+  },
+  {
+    s: "प्रयत्नः भाग्यं परिवर्तयति।",
+    h: "प्रयास भाग्य बदल देता है।",
+    e: "Effort changes destiny."
+  },
+  {
+    s: "शान्तमनाः विजयी भवति।",
+    h: "शांत मन वाला विजयी होता है।",
+    e: "A calm mind wins."
+  },
+  {
+    s: "सत्यं जीवनस्य ज्योतिः।",
+    h: "सत्य जीवन की ज्योति है।",
+    e: "Truth is the light of life."
+  },
+  {
+    s: "श्रद्धा मनसः शक्तिः।",
+    h: "श्रद्धा मन की शक्ति है।",
+    e: "Faith is the strength of the mind."
+  },
+  {
+    s: "नम्रता सर्वान् आकर्षति।",
+    h: "विनम्रता सबको आकर्षित करती है।",
+    e: "Humility attracts everyone."
+  },
+  {
+    s: "सदिच्छा मङ्गलाय।",
+    h: "अच्छी इच्छा मंगल लाती है।",
+    e: "Good intentions bring auspiciousness."
+  },
+  {
+    s: "ज्ञानमेव धनम्।",
+    h: "ज्ञान ही वास्तविक धन है।",
+    e: "Knowledge alone is true wealth."
+  },
+  {
+    s: "जीवनं कर्तव्यपरम्।",
+    h: "जीवन कर्तव्य के लिए है।",
+    e: "Life is meant for duty."
+  },
+  {
+    s: "साहसं विजयस्य द्वारम्।",
+    h: "साहस विजय का द्वार है।",
+    e: "Courage is the gateway to victory."
+  },
+  {
+    s: "आत्मचिन्तनं ज्ञानहेतुः।",
+    h: "आत्मचिंतन ज्ञान का कारण है।",
+    e: "Self-reflection leads to wisdom."
+  },
+  {
+    s: "विवेकी न प्रमाद्यति।",
+    h: "विवेकी व्यक्ति लापरवाही नहीं करता।",
+    e: "The wise are never careless."
+  },
+  {
+    s: "सद्भावः हृदयम् आलोकयति।",
+    h: "सद्भावना हृदय को प्रकाशित करती है।",
+    e: "Goodwill illuminates the heart."
+  },
+  {
+    s: "प्रज्ञा जीवनं सुकरोति।",
+    h: "बुद्धिमत्ता जीवन को सरल बनाती है।",
+    e: "Wisdom makes life easier."
+  },
+  {
+    s: "धर्मः सुखस्य मार्गः।",
+    h: "धर्म सुख का मार्ग है।",
+    e: "Righteousness is the path to happiness."
+  },
+  {
+    s: "कर्मणा लोकः ज्ञायते।",
+    h: "मनुष्य अपने कर्मों से पहचाना जाता है।",
+    e: "A person is known by actions."
+  },
+  {
+    s: "शुभभावः शुभफलम्।",
+    h: "अच्छे विचार अच्छे फल देते हैं।",
+    e: "Good thoughts produce good results."
+  },
+  {
+    s: "स्वविश्वासः उत्कर्षाय।",
+    h: "स्वयं पर विश्वास उन्नति का कारण है।",
+    e: "Self-belief leads to excellence."
+  },
+  {
+    s: "सद्बुद्धिः सर्वदा जयति।",
+    h: "सद्बुद्धि अंततः विजय पाती है।",
+    e: "Right wisdom always prevails."
+  },
+  {
+    s: "सत्कर्मणा जीवनं धन्यम्।",
+    h: "अच्छे कर्मों से जीवन धन्य बनता है।",
+    e: "Life is blessed through noble deeds."
+  },
+  {
+    s: "विवेकः सर्वार्थसाधकः।",
+    h: "विवेक सभी उद्देश्यों को पूरा करने में सहायक है।",
+    e: "Wisdom helps accomplish every purpose."
+  },
+  {
+    s: "प्रयत्नः सिद्धेः सोपानम्।",
+    h: "प्रयत्न सफलता की सीढ़ी है।",
+    e: "Effort is the staircase to success."
+  },
+  {
+    s: "मधुरता मैत्रीं वर्धयति।",
+    h: "मधुरता मित्रता को बढ़ाती है।",
+    e: "Kindness strengthens friendship."
+  },
+  {
+    s: "आत्मबलं विजयकारणम्।",
+    h: "आत्मबल विजय का कारण है।",
+    e: "Inner strength leads to victory."
+  },
+  {
+    s: "सत्सङ्गः प्रज्ञां वर्धयति।",
+    h: "अच्छी संगति बुद्धि बढ़ाती है।",
+    e: "Good company enhances wisdom."
+  },
+  {
+    s: "ज्ञानं मनः प्रसादयति।",
+    h: "ज्ञान मन को प्रसन्न करता है।",
+    e: "Knowledge brings peace to the mind."
+  },
+  {
+    s: "शीलेन गौरवं लभ्यते।",
+    h: "शील से सम्मान मिलता है।",
+    e: "Character earns respect."
+  },
+  {
+    s: "विनयः मैत्रीजनकः।",
+    h: "विनम्रता मित्रता उत्पन्न करती है।",
+    e: "Humility creates friendship."
+  },
+  {
+    s: "धैर्यं संकटस्य औषधम्।",
+    h: "धैर्य संकट की औषधि है।",
+    e: "Patience is the remedy for adversity."
+  },
+  {
+    s: "शुभचिन्ता सुखावहा।",
+    h: "शुभ विचार सुख लाते हैं।",
+    e: "Noble thoughts bring happiness."
+  },
+  {
+    s: "सत्यं जीवनस्य रत्नम्।",
+    h: "सत्य जीवन का रत्न है।",
+    e: "Truth is the jewel of life."
+  },
+  {
+    s: "स्वप्रयत्नः श्रेष्ठः सहायः।",
+    h: "स्वयं का प्रयास सबसे बड़ा सहायक है।",
+    e: "Self-effort is the greatest support."
+  },
+  {
+    s: "करुणा मैत्रीजननी।",
+    h: "करुणा मित्रता की जननी है।",
+    e: "Compassion gives birth to friendship."
+  },
+  {
+    s: "प्रज्ञा जीवनमार्गदर्शिका।",
+    h: "बुद्धिमत्ता जीवन की मार्गदर्शक है।",
+    e: "Wisdom is life's guide."
+  },
+  {
+    s: "सन्तोषः मनसः निधिः।",
+    h: "संतोष मन का खजाना है।",
+    e: "Contentment is the treasure of the mind."
+  },
+  {
+    s: "श्रद्धया सिद्धिर्भवति।",
+    h: "श्रद्धा से सफलता मिलती है।",
+    e: "Success comes through faith."
+  },
+  {
+    s: "ज्ञानं दुःखहरम्।",
+    h: "ज्ञान दुःख को दूर करता है।",
+    e: "Knowledge removes sorrow."
+  },
+  {
+    s: "मृदुता मानवस्य शोभा।",
+    h: "कोमल स्वभाव मनुष्य की शोभा है।",
+    e: "Gentleness is the beauty of humanity."
+  },
+  {
+    s: "सद्भावेन लोकः तुष्यति।",
+    h: "सद्भावना से संसार प्रसन्न होता है।",
+    e: "The world rejoices in goodwill."
+  },
+  {
+    s: "उद्योगेन समृद्धिः।",
+    h: "उद्योग से समृद्धि आती है।",
+    e: "Prosperity comes through diligence."
+  },
+  {
+    s: "आत्मविचारः प्रज्ञाजनकः।",
+    h: "आत्मचिंतन बुद्धि बढ़ाता है।",
+    e: "Self-reflection gives rise to wisdom."
+  },
+  {
+    s: "विश्वासः सुखस्य सेतुः।",
+    h: "विश्वास सुख का पुल है।",
+    e: "Trust is the bridge to happiness."
+  },
+  {
+    s: "सद्गुणैः जनः शोभते।",
+    h: "मनुष्य सद्गुणों से शोभा पाता है।",
+    e: "A person shines through virtues."
+  },
+  {
+    s: "नियमः प्रगतिदायकः।",
+    h: "नियम प्रगति प्रदान करता है।",
+    e: "Discipline brings progress."
+  },
+  {
+    s: "सत्यं मनः शुद्धयति।",
+    h: "सत्य मन को शुद्ध करता है।",
+    e: "Truth purifies the mind."
+  },
+  {
+    s: "सद्वृत्तिः सुखहेतुः।",
+    h: "अच्छा आचरण सुख का कारण है।",
+    e: "Good conduct is the cause of happiness."
+  },
+  {
+    s: "प्रेम बन्धनं दृढयति।",
+    h: "प्रेम संबंधों को मजबूत करता है।",
+    e: "Love strengthens relationships."
+  },
+  {
+    s: "सज्जनाः प्रकाशस्वरूपाः।",
+    h: "सज्जन प्रकाश के समान होते हैं।",
+    e: "The noble are like light."
+  },
+  {
+    s: "सद्भिः सह मैत्री कार्या।",
+    h: "सज्जनों से मित्रता करनी चाहिए।",
+    e: "Make friends with the virtuous."
+  },
+  {
+    s: "आत्मबलं न क्षीयते।",
+    h: "आत्मबल कभी कम नहीं होता।",
+    e: "Inner strength never diminishes."
+  },
+  {
+    s: "धर्मः मानवस्य दीपः।",
+    h: "धर्म मनुष्य का दीपक है।",
+    e: "Righteousness is humanity's lamp."
+  },
+  {
+    s: "प्रज्ञया जीवनं रमणीयम्।",
+    h: "बुद्धि जीवन को सुंदर बनाती है।",
+    e: "Wisdom makes life beautiful."
+  },
+  {
+    s: "विवेकेन पन्थाः स्पष्टः।",
+    h: "विवेक से मार्ग स्पष्ट होता है।",
+    e: "Wisdom clarifies the path."
+  },
+  {
+    s: "सद्भावः शत्रूनपि जयति।",
+    h: "सद्भावना शत्रुओं को भी जीत लेती है।",
+    e: "Goodwill conquers even enemies."
+  },
+  {
+    s: "सततं कर्म कुर्यात्।",
+    h: "सदैव कर्म करते रहो।",
+    e: "Always remain engaged in action."
+  },
+  {
+    s: "ज्ञानं चेतसि दीप्यते।",
+    h: "ज्ञान मन में प्रकाश फैलाता है।",
+    e: "Knowledge shines within the mind."
+  },
+  {
+    s: "स्नेहः जीवनस्य बलम्।",
+    h: "स्नेह जीवन की शक्ति है।",
+    e: "Affection is the strength of life."
+  },
+  {
+    s: "मौनं विवादं हरति।",
+    h: "मौन विवाद को समाप्त करता है।",
+    e: "Silence ends conflict."
+  },
+  {
+    s: "सत्यमार्गे धैर्यम् आवश्यकम्।",
+    h: "सत्य के मार्ग पर धैर्य आवश्यक है।",
+    e: "Patience is essential on the path of truth."
+  },
+  {
+    s: "शुद्धहृदयः सर्वप्रियः।",
+    h: "शुद्ध हृदय वाला सबका प्रिय होता है।",
+    e: "A pure heart is loved by all."
+  },
+  {
+    s: "उत्साहः क्लेशं जयति।",
+    h: "उत्साह कठिनाइयों पर विजय पाता है।",
+    e: "Enthusiasm conquers hardship."
+  },
+  {
+    s: "सद्वाणी सुखवर्धिनी।",
+    h: "अच्छी वाणी सुख बढ़ाती है।",
+    e: "Kind speech increases happiness."
+  },
+  {
+    s: "विवेकः भयहरः।",
+    h: "विवेक भय को दूर करता है।",
+    e: "Wisdom removes fear."
+  },
+  {
+    s: "सज्जनहृदयं विशालम्।",
+    h: "सज्जन का हृदय विशाल होता है।",
+    e: "The noble possess a broad heart."
+  },
+  {
+    s: "आत्मज्ञानं प्रकाशकम्।",
+    h: "आत्मज्ञान जीवन को प्रकाशित करता है।",
+    e: "Self-knowledge illuminates life."
+  },
+  {
+    s: "सत्येन मनुष्यः पूज्यते।",
+    h: "सत्य से मनुष्य सम्मान पाता है।",
+    e: "Truthfulness earns respect."
+  },
+  {
+    s: "सद्गुणाः यशः वहन्ति।",
+    h: "सद्गुण यश लेकर आते हैं।",
+    e: "Virtues bring honor."
+  },
+  {
+    s: "जीवनं परोपकाराय।",
+    h: "जीवन दूसरों के हित के लिए भी है।",
+    e: "Life is meant to serve others."
+  },
+  {
+    s: "शान्तचित्तं बलवत्।",
+    h: "शांत मन सबसे शक्तिशाली होता है।",
+    e: "A peaceful mind is truly powerful."
+  },
+  {
+    s: "सद्बुद्धिः पथप्रदर्शिनी।",
+    h: "सद्बुद्धि सही मार्ग दिखाती है।",
+    e: "Right wisdom shows the true path."
+  },
+  {
+    s: "आत्मबलं सर्वविजयस्य मूलम्।",
+    h: "आत्मबल हर विजय की नींव है।",
+    e: "Inner strength is the root of every victory."
+  },
+  {
+    s: "सत्कर्म लोकहिताय।",
+    h: "अच्छे कर्म समाज के हित में होते हैं।",
+    e: "Good deeds benefit the world."
+  },
+  {
+    s: "ज्ञानस्य सीमा नास्ति।",
+    h: "ज्ञान की कोई सीमा नहीं होती।",
+    e: "Knowledge knows no limits."
+  },
+  {
+    s: "सद्भावः सौख्यम् आवहति।",
+    h: "सद्भावना सुख लेकर आती है।",
+    e: "Goodwill brings happiness."
+  },
+  {
+    s: "उद्यमः जीवनस्य शक्तिः।",
+    h: "उद्योग जीवन की शक्ति है।",
+    e: "Diligence is the strength of life."
+  },
+  {
+    s: "मृदुहृदयं महद्धनम्।",
+    h: "कोमल हृदय सबसे बड़ा धन है।",
+    e: "A gentle heart is the greatest wealth."
+  },
+  {
+    s: "शुभकर्मणा गौरवम्।",
+    h: "अच्छे कर्म सम्मान दिलाते हैं।",
+    e: "Noble deeds earn respect."
+  },
+  {
+    s: "सत्सङ्गेन मनः प्रसन्नम्।",
+    h: "अच्छी संगति मन को प्रसन्न करती है।",
+    e: "Good company gladdens the mind."
+  },
+  {
+    s: "विवेकः सर्वत्र हितकरः।",
+    h: "विवेक हर परिस्थिति में लाभदायक है।",
+    e: "Wisdom is beneficial everywhere."
+  },
+  {
+    s: "निरभिमानः प्रियः भवति।",
+    h: "अहंकार रहित व्यक्ति सबको प्रिय होता है।",
+    e: "The humble are loved by all."
+  },
+  {
+    s: "शुद्धाचारः सुखदः।",
+    h: "शुद्ध आचरण सुख देता है।",
+    e: "Pure conduct brings happiness."
+  },
+  {
+    s: "प्रयत्नः नित्यं करणीयः।",
+    h: "प्रयास हमेशा करते रहना चाहिए।",
+    e: "Effort should never cease."
+  },
+  {
+    s: "करुणा मैत्रीवर्धिनी।",
+    h: "करुणा मित्रता बढ़ाती है।",
+    e: "Compassion nurtures friendship."
+  },
+  {
+    s: "सत्यवाक्यं शोभते।",
+    h: "सत्य वचन सदैव शोभा देता है।",
+    e: "Truthful words always shine."
+  },
+  {
+    s: "ज्ञानं भवभयापहम्।",
+    h: "ज्ञान भय को दूर करता है।",
+    e: "Knowledge removes fear."
+  },
+  {
+    s: "धैर्येण लक्ष्यसिद्धिः।",
+    h: "धैर्य से लक्ष्य प्राप्त होता है।",
+    e: "Patience leads to achievement."
+  },
+  {
+    s: "आत्मविश्वासः प्रेरणास्रोतः।",
+    h: "आत्मविश्वास प्रेरणा का स्रोत है।",
+    e: "Self-confidence is the source of inspiration."
+  },
+  {
+    s: "सज्जनता सर्वैः स्पृहणीया।",
+    h: "सज्जनता सभी के लिए आदर्श है।",
+    e: "Nobility is admired by all."
+  },
+  {
+    s: "प्रज्ञा सम्पदां श्रेष्ठा।",
+    h: "बुद्धिमत्ता सबसे बड़ी संपत्ति है।",
+    e: "Wisdom is the greatest wealth."
+  },
+  {
+    s: "सौम्यभावः सुखकरः।",
+    h: "सौम्य स्वभाव सुखद होता है।",
+    e: "Gentleness brings comfort."
+  },
+  {
+    s: "सद्गुणाः मित्राणि आकर्षन्ति।",
+    h: "सद्गुण अच्छे मित्रों को आकर्षित करते हैं।",
+    e: "Virtues attract true friends."
+  },
+  {
+    s: "जीवनं साधनाय।",
+    h: "जीवन निरंतर साधना है।",
+    e: "Life is a continuous practice."
+  },
+  {
+    s: "सत्यं मनसः शरणम्।",
+    h: "सत्य मन का आश्रय है।",
+    e: "Truth is the refuge of the mind."
+  },
+  {
+    s: "कर्मसु कौशलं वर्धयेत्।",
+    h: "अपने कार्यों में कौशल बढ़ाओ।",
+    e: "Improve excellence in your work."
+  },
+  {
+    s: "विनयः यशः जनयति।",
+    h: "विनम्रता यश दिलाती है।",
+    e: "Humility brings honor."
+  },
+  {
+    s: "मङ्गलचिन्तनं हितकरम्।",
+    h: "शुभ चिंतन हितकारी होता है।",
+    e: "Auspicious thoughts are beneficial."
+  },
+  {
+    s: "प्रेम जीवनस्य सारः।",
+    h: "प्रेम जीवन का सार है।",
+    e: "Love is the essence of life."
+  },
+  {
+    s: "सद्भिः सह संवादः श्रेष्ठः।",
+    h: "सज्जनों से संवाद श्रेष्ठ होता है।",
+    e: "Conversation with the wise is enriching."
+  },
+  {
+    s: "शुद्धबुद्धिः शुभाय।",
+    h: "शुद्ध बुद्धि कल्याण का कारण है।",
+    e: "A pure intellect leads to welfare."
+  },
+  {
+    s: "श्रमेण गौरवं लभते।",
+    h: "मेहनत से सम्मान मिलता है।",
+    e: "Hard work earns dignity."
+  },
+  {
+    s: "प्रज्ञा सर्वदा रक्षति।",
+    h: "बुद्धिमत्ता सदैव रक्षा करती है।",
+    e: "Wisdom always protects."
+  },
+  {
+    s: "आत्मजयः परमोत्सवः।",
+    h: "स्वयं पर विजय सबसे बड़ा उत्सव है।",
+    e: "Self-conquest is the greatest celebration."
+  },
+  {
+    s: "सत्यमेव पावनम्।",
+    h: "सत्य ही पवित्र करने वाला है।",
+    e: "Truth alone purifies."
+  },
+  {
+    s: "सद्भावः सौहार्दस्य मूलम्।",
+    h: "सद्भावना सौहार्द की नींव है।",
+    e: "Goodwill is the root of harmony."
+  },
+  {
+    s: "ज्ञानं विवेकं जनयति।",
+    h: "ज्ञान विवेक उत्पन्न करता है।",
+    e: "Knowledge gives rise to wisdom."
+  },
+  {
+    s: "समता मनसः शोभा।",
+    h: "समभाव मन की सुंदरता है।",
+    e: "Balance is the beauty of the mind."
+  },
+  {
+    s: "करुणया लोकः बध्यते।",
+    h: "करुणा से संसार जुड़ता है।",
+    e: "Compassion unites the world."
+  },
+  {
+    s: "दृढनिश्चयः सफलतायाः कारणम्।",
+    h: "दृढ़ निश्चय सफलता का कारण है।",
+    e: "Firm determination leads to success."
+  },
+  {
+    s: "सत्कल्पः सिद्धिं नयति।",
+    h: "अच्छा संकल्प सफलता तक पहुँचाता है।",
+    e: "A noble resolve leads to success."
+  },
+  {
+    s: "विवेकी सर्वदा धीरः।",
+    h: "विवेकी व्यक्ति सदैव धैर्यवान होता है।",
+    e: "The wise are always composed."
+  },
+  {
+    s: "शुभमनसः शुभफलम्।",
+    h: "शुभ मन से शुभ फल मिलता है।",
+    e: "A noble mind yields noble results."
+  },
+  {
+    s: "आत्मप्रकाशः ज्ञानेन।",
+    h: "आत्मा का प्रकाश ज्ञान से होता है।",
+    e: "The self shines through knowledge."
+  },
+  {
+    s: "सज्जनवृत्तिः पूजनीया।",
+    h: "सज्जनों का आचरण पूजनीय होता है।",
+    e: "The conduct of the noble is worthy of respect."
+  },
+  {
+    s: "सत्यनिष्ठा महद्गुणः।",
+    h: "सत्यनिष्ठा महान गुण है।",
+    e: "Integrity is a great virtue."
+  },
+  {
+    s: "सौहार्देन विजयः।",
+    h: "सौहार्द से विजय प्राप्त होती है।",
+    e: "Victory comes through harmony."
+  },
+  {
+    s: "ज्ञानमेव पथदीपः।",
+    h: "ज्ञान ही मार्ग का दीपक है।",
+    e: "Knowledge is the lamp of the path."
+  },
+  {
+    s: "प्रसन्नचित्तः सफलः।",
+    h: "प्रसन्न मन वाला सफल होता है।",
+    e: "A cheerful mind succeeds."
+  },
+  {
+    s: "आत्मसंयमः महद्बलम्।",
+    h: "आत्मसंयम महान शक्ति है।",
+    e: "Self-discipline is great strength."
+  },
+  {
+    s: "सद्विचारः समृद्धये।",
+    h: "अच्छे विचार समृद्धि की ओर ले जाते हैं।",
+    e: "Good thoughts lead to prosperity."
+  },
+  {
+    s: "उदारचित्तस्य जगत् कुटुम्बम्।",
+    h: "उदार हृदय वाले के लिए पूरा संसार परिवार है।",
+    e: "For the noble-hearted, the whole world is family."
+  },
+  {
+    s: "सद्भावः सर्वहितकरः।",
+    h: "सद्भावना सबके हित में होती है।",
+    e: "Goodwill benefits everyone."
+  },
+  {
+    s: "स्वशक्तिं ज्ञात्वा कार्यम् आरभेत्।",
+    h: "अपनी क्षमता जानकर कार्य आरंभ करना चाहिए।",
+    e: "Begin work after knowing your own strength."
+  },
+  {
+    s: "नम्रता मानवं भूषयति।",
+    h: "विनम्रता मनुष्य को सुशोभित करती है।",
+    e: "Humility beautifies a person."
+  },
+  {
+    s: "दृढविश्वासः बलवत्तरः।",
+    h: "दृढ़ विश्वास महान शक्ति है।",
+    e: "Firm faith is immense strength."
+  },
+  {
+    s: "सत्प्रवृत्तिः सुखदायिनी।",
+    h: "अच्छी प्रवृत्ति सुख देने वाली होती है।",
+    e: "Noble conduct brings happiness."
+  },
+  {
+    s: "आत्मज्ञानं जीवनदीपः।",
+    h: "आत्मज्ञान जीवन का दीपक है।",
+    e: "Self-knowledge is the lamp of life."
+  },
+  {
+    s: "शुद्धकर्म शुभफलप्रदम्।",
+    h: "शुद्ध कर्म शुभ फल देता है।",
+    e: "Pure actions bring noble results."
+  },
+  {
+    s: "प्रज्ञया सर्वं सुलभम्।",
+    h: "बुद्धिमत्ता से सब सरल हो जाता है।",
+    e: "Wisdom makes everything easier."
+  },
+  {
+    s: "सौम्यवाणी मनोहरिणी।",
+    h: "मधुर वाणी मन मोह लेती है।",
+    e: "Gentle speech wins hearts."
+  },
+  {
+    s: "सम्यक्चिन्तनं हितकरम्।",
+    h: "सही विचार सदैव हितकारी होता है।",
+    e: "Right thinking is always beneficial."
+  },
+  {
+    s: "सज्जनः स्वयम् आदर्शः।",
+    h: "सज्जन स्वयं एक आदर्श होता है।",
+    e: "A noble person is an example."
+  },
+  {
+    s: "शीलं सौन्दर्यस्य आधारः।",
+    h: "शील ही वास्तविक सुंदरता का आधार है।",
+    e: "Character is the foundation of true beauty."
+  },
+  {
+    s: "सत्यप्रियः सर्वप्रियः।",
+    h: "सत्यप्रिय व्यक्ति सबका प्रिय होता है।",
+    e: "One who loves truth is loved by all."
+  },
+  {
+    s: "करुणा शत्रूनपि मित्राणि करोति।",
+    h: "करुणा शत्रु को भी मित्र बना सकती है।",
+    e: "Compassion can turn enemies into friends."
+  },
+  {
+    s: "स्वावलम्बनं महद्बलम्।",
+    h: "आत्मनिर्भरता महान शक्ति है।",
+    e: "Self-reliance is great strength."
+  },
+  {
+    s: "निरहङ्कारः सुखी भवति।",
+    h: "अहंकार रहित व्यक्ति सुखी रहता है।",
+    e: "The egoless live happily."
+  },
+  {
+    s: "सद्भावनया जयः।",
+    h: "सद्भावना से विजय मिलती है।",
+    e: "Victory comes through goodwill."
+  },
+  {
+    s: "मौनं बुद्धेः सहचरम्।",
+    h: "मौन बुद्धिमत्ता का साथी है।",
+    e: "Silence is the companion of wisdom."
+  },
+  {
+    s: "सत्कर्मभिः यशः वर्धते।",
+    h: "अच्छे कर्मों से यश बढ़ता है।",
+    e: "Honor grows through good deeds."
+  },
+  {
+    s: "सत्यमार्गः न कदापि भ्रमयति।",
+    h: "सत्य का मार्ग कभी भटकाता नहीं।",
+    e: "The path of truth never misleads."
+  },
+  {
+    s: "दया जीवनस्य शोभा।",
+    h: "दया जीवन की शोभा है।",
+    e: "Compassion beautifies life."
+  },
+  {
+    s: "सत्संकल्पः शक्तिदायकः।",
+    h: "श्रेष्ठ संकल्प शक्ति देता है।",
+    e: "A noble resolve gives strength."
+  },
+  {
+    s: "शुद्धवाणी विश्वासकरा।",
+    h: "सच्ची वाणी विश्वास उत्पन्न करती है।",
+    e: "Honest speech builds trust."
+  },
+  {
+    s: "आत्मविज्ञानं परं धनम्।",
+    h: "आत्मज्ञान सर्वोच्च धन है।",
+    e: "Self-realization is the highest wealth."
+  },
+  {
+    s: "सदाचारः समाजस्य आधारः।",
+    h: "सदाचार समाज की नींव है।",
+    e: "Good conduct is the foundation of society."
+  },
+  {
+    s: "प्रज्ञा मार्गं प्रकाशयति।",
+    h: "बुद्धिमत्ता मार्ग को प्रकाशित करती है।",
+    e: "Wisdom lights the path."
+  },
+  {
+    s: "स्नेहेन हृदयानि मिलन्ति।",
+    h: "स्नेह से दिल जुड़ते हैं।",
+    e: "Hearts unite through affection."
+  },
+  {
+    s: "उद्योगः स्वप्नान् सत्यं करोति।",
+    h: "परिश्रम सपनों को साकार करता है।",
+    e: "Diligence turns dreams into reality."
+  },
+  {
+    s: "समत्वं जीवनस्य बलम्।",
+    h: "समभाव जीवन की शक्ति है।",
+    e: "Balance is the strength of life."
+  },
+  {
+    s: "ज्ञानेन चेतः विमलं भवति।",
+    h: "ज्ञान से मन निर्मल होता है।",
+    e: "Knowledge purifies the mind."
+  },
+  {
+    s: "शुभेच्छा सर्वेषां हिताय।",
+    h: "शुभ इच्छा सबके हित के लिए होती है।",
+    e: "Good intentions benefit all."
+  },
+  {
+    s: "सत्यं जीवनस्य अलङ्कारः।",
+    h: "सत्य जीवन का आभूषण है।",
+    e: "Truth is the ornament of life."
+  },
+  {
+    s: "प्रेम्णा वैरं नश्यति।",
+    h: "प्रेम से वैर समाप्त हो जाता है।",
+    e: "Love destroys hatred."
+  },
+  {
+    s: "धैर्यं मनसः कवचम्।",
+    h: "धैर्य मन का कवच है।",
+    e: "Patience is the armor of the mind."
+  },
+  {
+    s: "सज्जनः परान् प्रेरयति।",
+    h: "सज्जन दूसरों को प्रेरित करता है।",
+    e: "The noble inspire others."
+  },
+  {
+    s: "विनयेन ज्ञानं शोभते।",
+    h: "विनम्रता से ज्ञान और सुंदर लगता है।",
+    e: "Knowledge shines through humility."
+  },
+  {
+    s: "स्वधैर्यं न परित्यजेत्।",
+    h: "अपने धैर्य का कभी त्याग न करो।",
+    e: "Never abandon your courage."
+  },
+  {
+    s: "सद्वाणी मैत्रीजननी।",
+    h: "अच्छी वाणी मित्रता की जननी है।",
+    e: "Kind speech gives birth to friendship."
+  },
+  {
+    s: "सत्यनिष्ठः निर्भयः।",
+    h: "सत्यनिष्ठ व्यक्ति निर्भय रहता है।",
+    e: "The truthful remain fearless."
+  },
+  {
+    s: "ज्ञानदीपेन तमो नश्यति।",
+    h: "ज्ञान के दीप से अंधकार मिट जाता है।",
+    e: "The lamp of knowledge dispels darkness."
+  },
+  {
+    s: "शान्तिः परमं विभवम्।",
+    h: "शांति सबसे बड़ा वैभव है।",
+    e: "Peace is the greatest prosperity."
+  },
+  {
+    s: "गुणसम्पन्नः सर्वप्रियः।",
+    h: "गुणवान व्यक्ति सबको प्रिय होता है।",
+    e: "A virtuous person is loved by all."
+  },
+  {
+    s: "सततं उन्नतिं चिन्तयेत्।",
+    h: "सदैव उन्नति का विचार करो।",
+    e: "Always think of growth."
+  },
+  {
+    s: "कर्मयोगः जीवनमार्गः।",
+    h: "कर्मयोग जीवन का श्रेष्ठ मार्ग है।",
+    e: "The yoga of action is the ideal way of life."
+  },
+  {
+    s: "सद्बुद्धिः दुःखं हरति।",
+    h: "सद्बुद्धि दुःख दूर करती है।",
+    e: "Right wisdom removes sorrow."
+  },
+  {
+    s: "उदारभावः सुखवर्धकः।",
+    h: "उदार भावना सुख बढ़ाती है।",
+    e: "Generosity increases happiness."
+  },
+  {
+    s: "आत्मसंस्कारः महत्तायाः मूलम्।",
+    h: "आत्मसंस्कार महानता की जड़ है।",
+    e: "Self-cultivation is the root of greatness."
+  },
+  {
+    s: "सत्ये धैर्यं, धैर्ये जयः।",
+    h: "सत्य में धैर्य है और धैर्य में विजय।",
+    e: "Truth gives courage, and courage brings victory."
+  },
+  {
+  s: "यथा चिन्तनं तथा जीवनम्।",
+  h: "जैसे विचार होते हैं, वैसा ही जीवन बनता है।",
+  e: "As your thoughts are, so becomes your life."
+},
+  
+  ];
+
+  // ----- DOM references -----
+  const quoteEl = document.getElementById('quote');
+  const hindiEl = document.getElementById('hindi');
+  const englishEl = document.getElementById('english');
+  const quoteNumberEl = document.getElementById('quoteNumber');
+  const currentNumEl = document.getElementById('currentNum');
+  const totalNumEl = document.getElementById('totalNum');
+  const typewriterText = document.getElementById('typewriterText');
+
+  let currentIndex = 0;
+
+  // Set total count
+  totalNumEl.textContent = quotes.length;
+
+  // ----- Typewriter Animation - Sanskrit, Hindi, English (12 sec interval) -----
+  let typewriterTimer = null;
+  let isTyping = false;
+  
+  // Words in different languages with their font classes
+  const words = [
+    { text: 'शुभसूक्ति', lang: 'sanskrit', fontClass: 'lang-sanskrit' },
+    { text: 'शुभ सूक्ति', lang: 'hindi', fontClass: 'lang-hindi' },
+    { text: 'Shubhasukti', lang: 'english', fontClass: 'lang-english' }
+  ];
+  let wordIndex = 0;
+
+  function typeNextWord() {
+    if (isTyping) return;
+    isTyping = true;
+
+    // Get next word
+    const wordData = words[wordIndex % words.length];
+    wordIndex++;
+
+    // Reset
+    typewriterText.classList.remove('typing', 'lang-sanskrit', 'lang-hindi', 'lang-english');
+    typewriterText.style.width = '0';
+    typewriterText.textContent = wordData.text;
+    
+    // Apply language-specific font class
+    typewriterText.classList.add(wordData.fontClass);
+
+    // Set character count for animation
+    const charCount = wordData.text.length;
+    typewriterText.style.setProperty('--char-count', charCount);
+
+    // Force reflow
+    void typewriterText.offsetWidth;
+
+    // Start typing animation with smooth easing
+    typewriterText.classList.add('typing');
+
+    // After typing completes, keep showing and schedule next
+    setTimeout(() => {
+      // Remove typing class but keep width at 100%
+      typewriterText.classList.remove('typing');
+      typewriterText.style.width = '100%';
+      isTyping = false;
+      
+      // Schedule next word after 12 seconds
+      clearTimeout(typewriterTimer);
+      typewriterTimer = setTimeout(() => {
+        typeNextWord();
+      }, 12000);
+    }, 1500);
+  }
+
+  // ----- helper: update UI with fade -----
+  function updateQuote(index) {
+    const q = quotes[index];
+    const number = String(index + 1).padStart(2, '0');
+
+    // remove fade class to reset
+    quoteEl.classList.remove('fade');
+    hindiEl.classList.remove('fade');
+    englishEl.classList.remove('fade');
+    quoteNumberEl.classList.remove('fade');
+
+    // force reflow
+    void quoteEl.offsetWidth;
+
+    // add fade
+    quoteEl.classList.add('fade');
+    hindiEl.classList.add('fade');
+    englishEl.classList.add('fade');
+    quoteNumberEl.classList.add('fade');
+
+    // update content
+    quoteEl.textContent = q.s;
+    hindiEl.textContent = q.h;
+    englishEl.textContent = q.e;
+    quoteNumberEl.textContent = `#${number}`;
+    currentNumEl.textContent = index + 1;
+  }
+
+  // ----- Previous button (循环) -----
+  function prevQuote() {
+    currentIndex = (currentIndex - 1 + quotes.length) % quotes.length;
+    updateQuote(currentIndex);
+  }
+
+  // ----- Next button (循环) -----
+  function nextQuote() {
+    currentIndex = (currentIndex + 1) % quotes.length;
+    updateQuote(currentIndex);
+  }
+
+  // ----- Random button -----
+  function randomQuote() {
+    let newIndex;
+    do {
+      newIndex = Math.floor(Math.random() * quotes.length);
+    } while (quotes.length > 1 && newIndex === currentIndex);
+    currentIndex = newIndex;
+    updateQuote(currentIndex);
+  }
+
+  // ----- initial load -----
+  currentIndex = 0;
+  updateQuote(currentIndex);
+  
+  // Start typewriter animation after page load
+  setTimeout(typeNextWord, 500);
+</script>
+
+</body>
+</html>
